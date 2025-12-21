@@ -2,9 +2,9 @@ import { Outlet } from "react-router-dom";
 
 import { Container } from "@/shared/layout/Container";
 
-import { LayoutWrapper, Content } from "./MainLayout.styled";
+import { LayoutWrapper, Content } from "./AppLayout.styled";
 
-export function MainLayout() {
+export function AppLayout() {
   return (
     <LayoutWrapper>
       <Content>
