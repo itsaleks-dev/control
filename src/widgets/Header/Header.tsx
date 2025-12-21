@@ -1,10 +1,10 @@
-import { Container } from '@/shared';
-import { HeaderRoot, HeaderInner, Logo, Nav, Actions } from './Header.styled';
+import { PageContainer } from "@/shared/layout";
+import { HeaderRoot, HeaderInner, Logo, Nav, Actions } from "./Header.styled";
 
 export function Header() {
   return (
     <HeaderRoot>
-      <Container>
+      <PageContainer>
         <HeaderInner>
           <Logo>
             <img src="/logo/logo_newsha.svg" alt="logo" />
@@ -29,7 +29,7 @@ export function Header() {
             </button>
           </Actions>
         </HeaderInner>
-      </Container>
+      </PageContainer>
     </HeaderRoot>
   );
 }

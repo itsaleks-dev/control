@@ -1,6 +1,6 @@
 import styled from "styled-components";
 
-export const Container = styled.div`
+export const PageContainer = styled.div`
   width: 100%;
   max-width: ${({ theme }) => theme.containers.desktopXL};
   margin: 0 auto;

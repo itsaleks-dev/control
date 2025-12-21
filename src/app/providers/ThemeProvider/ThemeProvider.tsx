@@ -30,7 +30,7 @@ export function ThemeProvider({ children }: Props) {
       ...(mode === "dark" ? darkTheme : lightTheme),
       mode,
     }),
-    [mode]
+    [mode],
   );
 
   return (

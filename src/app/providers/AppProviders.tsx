@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-import { ReduxProvider } from './ReduxProvider';
-import { ThemeProvider } from './ThemeProvider';
-import { RouterProvider } from './RouterProvider';
+import { ReduxProvider } from "./ReduxProvider";
+import { ThemeProvider } from "./ThemeProvider";
+import { RouterProvider } from "./RouterProvider";
 
-import { GlobalStyles } from '@/shared/styles/GlobalStyles';
+import { GlobalStyles } from "@/shared/styles/GlobalStyles";
 
-import { ErrorBoundary, ErrorFallback } from '@/shared/ui/ErrorBoundary';
+import { ErrorBoundary, ErrorFallback } from "@/shared/ui/ErrorBoundary";
 
 interface Props {
   children: ReactNode;

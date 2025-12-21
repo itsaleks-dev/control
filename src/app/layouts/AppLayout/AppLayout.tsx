@@ -1,18 +1,18 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet } from "react-router-dom";
 
-import { Container } from '@/shared/layout/Container';
-import { Header } from '@/widgets/Header/Header';
+import { PageContainer } from "@/shared/layout";
+import { Header } from "@/widgets/Header/Header";
 
-import { LayoutWrapper, Content } from './AppLayout.styled';
+import { LayoutWrapper, Content } from "./AppLayout.styled";
 
 export function AppLayout() {
   return (
     <LayoutWrapper>
       <Header />
       <Content>
-        <Container>
+        <PageContainer>
           <Outlet />
-        </Container>
+        </PageContainer>
       </Content>
     </LayoutWrapper>
   );
