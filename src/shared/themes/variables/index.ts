@@ -1,7 +1,7 @@
-export * from "./background";
-export * from "./breakpoints";
-export * from "./colors";
-export * from "./containers";
-export * from "./fonts";
-export * from "./mixins";
-export * from "./typography";
+export { background, backgroundDark } from "./background";
+export { breakpoints } from "./breakpoints";
+export { colors, colorsDark } from "./colors";
+export { containers } from "./containers";
+export { fonts } from "./fonts";
+export { mixins } from "./mixins";
+export { typography } from "./typography";

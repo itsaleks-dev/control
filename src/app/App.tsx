@@ -1,11 +1,18 @@
-import { ThemeProvider } from "@/app/providers/ThemeProvider/ThemeProvider";
-import { GlobalStyles } from "@/shared/styles/GlobalStyles";
+import { Routes, Route } from 'react-router-dom';
+
+import { AppLayout } from '@/app/layouts/AppLayout';
+
+function HomePage() {
+  return <div>HOME PAGE</div>;
+}
 
 export function App() {
   return (
-    <ThemeProvider>
-      <GlobalStyles />
-    </ThemeProvider>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<HomePage />} />
+      </Route>
+    </Routes>
   );
 }
 
