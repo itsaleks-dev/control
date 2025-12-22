@@ -9,13 +9,19 @@ export function ensureAdmin(user: User): void {
   }
 }
 
-export function ensureLogged(user: User, message = USER_GUARD_MESSAGES.LOGIN_REQUIRED): void {
+export function ensureLogged(
+  user: User,
+  message: string = USER_GUARD_MESSAGES.LOGIN_REQUIRED,
+): void {
   if (!user || user.role === USER_ROLES.GUEST) {
     throw new Error(message);
   }
 }
 
-export function ensureNotGuest(user: User, message = USER_GUARD_MESSAGES.AUTH_ONLY_ACTION): void {
+export function ensureNotGuest(
+  user: User,
+  message: string = USER_GUARD_MESSAGES.AUTH_ONLY_ACTION,
+): void {
   if (user.role === USER_ROLES.GUEST) {
     throw new Error(message);
   }
@@ -24,7 +30,7 @@ export function ensureNotGuest(user: User, message = USER_GUARD_MESSAGES.AUTH_ON
 export function ensureAdminOrOwner(
   user: User,
   ownerId: string,
-  message = USER_GUARD_MESSAGES.INSUFFICIENT_RIGHTS,
+  message: string = USER_GUARD_MESSAGES.INSUFFICIENT_RIGHTS,
 ): void {
   if (user.role === USER_ROLES.ADMIN) return;
 
