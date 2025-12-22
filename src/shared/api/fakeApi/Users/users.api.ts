@@ -8,6 +8,8 @@ import { wait } from "@/shared/lib";
 import { ensureAdmin } from "@/entities/user";
 
 import { DEFAULT_USERS } from "./data/users.data";
+import { USERS_API_MESSAGES } from "./users.message";
+import { PRODUCTS_API_MESSAGES } from "../Products/products.messages";
 
 function createApi(seed: User[] = DEFAULT_USERS) {
   let users: User[] = structuredClone(seed);
@@ -47,7 +49,7 @@ function createApi(seed: User[] = DEFAULT_USERS) {
       await wait();
 
       const u = users.find((x) => x.email === email);
-      if (!u) throw new Error("Користувача не знайдено");
+      if (!u) throw new Error(USERS_API_MESSAGES.USER_NOT_FOUND);
 
       currentUser = clone(u);
       return clone(u);
@@ -57,7 +59,7 @@ function createApi(seed: User[] = DEFAULT_USERS) {
       await wait();
 
       const u = users.find((x) => x.id === id);
-      if (!u) throw new Error("Користувача не знайдено");
+      if (!u) throw new Error(USERS_API_MESSAGES.USER_NOT_FOUND);
 
       currentUser = clone(u);
       return clone(u);
@@ -91,7 +93,7 @@ function createApi(seed: User[] = DEFAULT_USERS) {
       ensureAdmin(reqUser);
 
       if (users.some((u) => u.email === data.email)) {
-        throw new Error("Email вже існує");
+        throw new Error(USERS_API_MESSAGES.EMAIL_EXISTS);
       }
 
       const newUser: User = {
@@ -109,7 +111,7 @@ function createApi(seed: User[] = DEFAULT_USERS) {
       ensureAdmin(reqUser);
 
       const u = users.find((x) => x.id === id);
-      if (!u) throw new Error("Користувача не знайдено");
+      if (!u) throw new Error(USERS_API_MESSAGES.USER_NOT_FOUND);
 
       Object.assign(u, patch);
 
@@ -125,7 +127,7 @@ function createApi(seed: User[] = DEFAULT_USERS) {
       ensureAdmin(reqUser);
 
       if (id === "admin") {
-        throw new Error("Не можна видалити адміністратора за замовчуванням");
+        throw new Error(USERS_API_MESSAGES.ADMIN_DELETE_FORBIDDEN);
       }
 
       const before = users.length;
@@ -137,7 +139,7 @@ function createApi(seed: User[] = DEFAULT_USERS) {
       await wait();
 
       const product = await productsApi.getProductById(payload.productId);
-      if (!product) throw new Error("Товар не знайдено");
+      if (!product) throw new Error(PRODUCTS_API_MESSAGES.PRODUCT_NOT_FOUND);
 
       const item = currentUser.cart.find(
         (i) => i.productId === payload.productId && i.volumeValue === payload.volumeValue,
@@ -172,7 +174,7 @@ function createApi(seed: User[] = DEFAULT_USERS) {
       await wait();
 
       if (currentUser.role === USER_ROLES.GUEST) {
-        throw new Error("Гість не може синхронізувати корзину");
+        throw new Error(USERS_API_MESSAGES.GUEST_SYNC_FORBIDDEN);
       }
 
       currentUser.cart = mergeCarts(local, currentUser.cart);

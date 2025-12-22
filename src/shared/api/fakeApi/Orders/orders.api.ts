@@ -4,6 +4,7 @@ import type { User } from "@/entities/user";
 import { USER_ROLES } from "@/entities/user";
 import { ensureAdmin, ensureNotGuest, ensureAdminOrOwner } from "@/entities/user";
 import { calcTotal } from "@/entities/order";
+import { ORDERS_API_MESSAGES } from "./orders.messages";
 
 import { wait } from "@/shared/lib";
 
@@ -21,10 +22,10 @@ export const ordersApi = {
     comment?: string,
   ): Promise<Order> {
     await wait();
-    ensureNotGuest(user, "Для оформлення замовлення потрібна авторизація");
+    ensureNotGuest(user, ORDERS_API_MESSAGES.AUTH_REQUIRED);
 
     if (!items.length) {
-      throw new Error("Кошик порожній");
+      throw new Error(ORDERS_API_MESSAGES.EMPTY_CART);
     }
 
     const total = calcTotal(items);
@@ -59,7 +60,7 @@ export const ordersApi = {
     const order = orders.find((o) => o.id === id);
     if (!order) return undefined;
 
-    ensureAdminOrOwner(user, order.userId, "Недостатньо прав для перегляду / зміни замовлення");
+    ensureAdminOrOwner(user, order.userId, ORDERS_API_MESSAGES.NO_PERMISSION);
 
     return order;
   },
@@ -76,7 +77,7 @@ export const ordersApi = {
 
     const index = orders.findIndex((o) => o.id === id);
     if (index === -1) {
-      throw new Error("Замовлення не знайдено");
+      throw new Error(ORDERS_API_MESSAGES.ORDER_NOT_FOUND);
     }
 
     const updated: Order = {

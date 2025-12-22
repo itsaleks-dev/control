@@ -5,6 +5,8 @@ import { ensureAdmin } from "@/entities/user";
 import { slugifyCategory, ensureUniqueCategorySlug } from "@/entities/category";
 
 import { DEFAULT_CATEGORIES } from "./data/categories.data";
+import { CATEGORIES_API_MESSAGES } from "./categories.messages";
+
 import { wait } from "@/shared/lib";
 
 let categories: Category[] = [...DEFAULT_CATEGORIES];
@@ -55,7 +57,7 @@ export const categoriesApi = {
     ensureAdmin(admin);
 
     const category = categories.find((c) => c.id === id);
-    if (!category) throw new Error("Категорію не знайдено");
+    if (!category) throw new Error(CATEGORIES_API_MESSAGES.CATEGORY_NOT_FOUND);
 
     if (patch.slug || patch.name) {
       const newSlug = slugifyCategory(patch.slug ?? patch.name!);

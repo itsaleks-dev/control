@@ -6,6 +6,7 @@ import { ensureAdmin, ensureNotGuest, ensureAdminOrOwner } from "@/entities/user
 import { wait } from "@/shared/lib";
 
 import { DEFAULT_REVIEWS } from "./data/reviews.data";
+import { REVIEWS_API_MESSAGES } from "./reviews.messages";
 
 let reviews: Review[] = [...DEFAULT_REVIEWS];
 
@@ -35,7 +36,7 @@ export const reviewsApi = {
     user: User,
   ): Promise<Review> {
     await wait();
-    ensureNotGuest(user, "Тільки зареєстровані користувачі можуть залишати відгуки");
+    ensureNotGuest(user, REVIEWS_API_MESSAGES.AUTH_ONLY_REVIEW);
 
     const now = new Date().toISOString();
 
@@ -65,10 +66,10 @@ export const reviewsApi = {
 
     const existing = reviews.find((r) => r.id === id);
     if (!existing) {
-      throw new Error("Відгук не знайдено");
+      throw new Error(REVIEWS_API_MESSAGES.REVIEW_NOT_FOUND);
     }
 
-    ensureAdminOrOwner(user, existing.userId, "Недостатньо прав для зміни цього відгуку");
+    ensureAdminOrOwner(user, existing.userId, REVIEWS_API_MESSAGES.INSUFFICIENT_RIGHTS);
 
     Object.assign(existing, patch, {
       status: user.role === USER_ROLES.ADMIN ? existing.status : "pending",
@@ -84,7 +85,7 @@ export const reviewsApi = {
     const existing = reviews.find((r) => r.id === id);
     if (!existing) return false;
 
-    ensureAdminOrOwner(user, existing.userId, "Недостатньо прав для зміни цього відгуку");
+    ensureAdminOrOwner(user, existing.userId, REVIEWS_API_MESSAGES.INSUFFICIENT_RIGHTS);
 
     const before = reviews.length;
     reviews = reviews.filter((r) => r.id !== id);
@@ -97,7 +98,7 @@ export const reviewsApi = {
 
     const existing = reviews.find((r) => r.id === id);
     if (!existing) {
-      throw new Error("Відгук не знайдено");
+      throw new Error(REVIEWS_API_MESSAGES.REVIEW_NOT_FOUND);
     }
 
     existing.status = status;

@@ -9,6 +9,7 @@ import { ALL_PRODUCTS } from "./data";
 
 import { autoFillNeedsAndCondition } from "./products.helpers";
 import { productToPreview } from "./products.mappers";
+import { PRODUCTS_API_MESSAGES } from "./products.messages";
 
 function applyPagination<T>(items: T[], query?: PaginationQuery): PaginatedResponse<T> {
   const page = query?.page && query.page > 0 ? query.page : 1;
@@ -95,7 +96,7 @@ export const productsApi = {
     ensureAdmin(admin);
 
     const product = products.find((p) => p.id === id);
-    if (!product) throw new Error("Товар не знайдено");
+    if (!product) throw new Error(PRODUCTS_API_MESSAGES.PRODUCT_NOT_FOUND);
 
     Object.assign(product, patch);
     autoFillNeedsAndCondition(product);
