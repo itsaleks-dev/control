@@ -2,7 +2,7 @@ import type { User } from "@/entities/user";
 import { ensureAdmin } from "@/entities/user";
 import type { Product, ProductPreview } from "@/entities/products";
 
-import type { PaginationQuery, PaginatedResponse } from "@/shared/pagination";
+import type { PaginationQuery, PaginatedResponse } from "@/shared/ui/Pagination";
 import { wait } from "@/shared/lib";
 
 import { ALL_PRODUCTS } from "./data";

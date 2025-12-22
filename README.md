@@ -1,73 +1,46 @@
-# React + TypeScript + Vite
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+import { productsApi } from "@/shared/api/fakeApi";
+import type { ProductPreview } from "@/entities/products";
 
-Currently, two official plugins are available:
+import { AppLoader } from "@/shared/ui/AppLoader";
+import { ErrorState } from "@/shared/ui/ErrorState";
+import { EmptyState } from "@/shared/ui/EmptyState";
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+export function CatalogPage() {
+const [params] = useSearchParams();
 
-## React Compiler
+const page = Number(params.get("page") ?? 1);
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+const [products, setProducts] = useState<ProductPreview[]>([]);
+const [status, setStatus] = useState<"loading" | "success" | "error">("loading");
+const [error, setError] = useState<string | null>(null);
 
-## Expanding the ESLint configuration
+useEffect(() => {
+setStatus("loading");
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+    productsApi
+      .getProducts({ page, limit: 12 })
+      .then((res) => {
+        setProducts(res.data);
+        setStatus("success");
+      })
+      .catch((e) => {
+        setError(e.message);
+        setStatus("error");
+      });
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+}, [page]);
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+if (status === "loading") return <AppLoader />;
+if (status === "error") return <ErrorState description={error ?? undefined} />;
+if (!products.length) return <EmptyState />;
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+return (
+<div>
+<h1>Catalog</h1>
+<pre>{JSON.stringify(products, null, 2)}</pre>
+</div>
+);
+}

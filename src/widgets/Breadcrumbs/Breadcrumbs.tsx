@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 
-import type { Breadcrumb } from "@/shared/types/breadcrumbs";
+import type { Breadcrumb } from "@/shared/ui/Breadcrumbs";
 import { Wrapper, List, Item, Separator } from "./Breadcrumbs.styled";
 
 interface Props {

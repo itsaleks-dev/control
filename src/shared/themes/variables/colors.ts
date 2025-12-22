@@ -5,6 +5,7 @@ export const colors = {
     placeholder: "#999999",
     inverse: "#ffffff",
     error: "#d64545",
+    soft: "#777777",
 
     rating: {
       star: "#f6b900",

@@ -1,0 +1,1 @@
+export { useProductCard } from "./useProductCard";
