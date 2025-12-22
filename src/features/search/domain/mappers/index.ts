@@ -1,0 +1,1 @@
+export { getFullProduct } from "./getFullProduct";

@@ -2,9 +2,9 @@ import { Routes, Route } from "react-router-dom";
 
 import { AppLayout } from "@/app/layouts/AppLayout/AppLayout";
 
-import HomePage from "@/pages/HomePage/HomePage";
-import CatalogPage from "@/pages/CatalogPage/CatalogPage";
-import ProductPage from "@/pages/ProductPage/ProductPage";
+import { HomePage } from "@/pages/HomePage/HomePage";
+import { CatalogPage } from "@/pages/CatalogPage/CatalogPage";
+import { ProductPage } from "@/pages/ProductPage/ProductPage";
 import CartPage from "@/pages/CartPage/CartPage";
 import CheckoutPage from "@/pages/CheckoutPage/CheckoutPage";
 import AccountPage from "@/pages/AccountPage/AccountPage";

@@ -1,0 +1,1 @@
+export { useTypingPlaceholder } from "./useTypingPlaceholder";
