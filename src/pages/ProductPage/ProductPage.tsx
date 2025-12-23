@@ -6,6 +6,9 @@ import type { Product } from "@/entities/products";
 
 import { AppLoader } from "@/shared/ui/AppLoader";
 import { ErrorState } from "@/shared/ui/ErrorState";
+import { Breadcrumbs } from "@/widgets/Breadcrumbs";
+import { useBreadcrumbs } from "@/shared/lib/breadcrumbs/useBreadcrumbs";
+import { JsonLd } from "@/shared/lib/seo/JsonLd";
 
 export function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -22,9 +25,7 @@ export function ProductPage() {
     productsApi
       .getProductBySlug(slug)
       .then((res) => {
-        if (!res) {
-          throw new Error("Товар не знайдено");
-        }
+        if (!res) throw new Error("Товар не знайдено");
         setProduct(res);
         setStatus("success");
       })
@@ -38,10 +39,15 @@ export function ProductPage() {
   if (status === "error") return <ErrorState description={error ?? undefined} />;
   if (!product) return null;
 
+  const { breadcrumbs, schema } = useBreadcrumbs({ product });
+
   return (
-    <div>
+    <>
+      <JsonLd data={schema} />
+      <Breadcrumbs breadcrumbs={breadcrumbs} />
+
       <h1>{product.name}</h1>
       <pre>{JSON.stringify(product, null, 2)}</pre>
-    </div>
+    </>
   );
 }

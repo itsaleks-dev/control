@@ -6,3 +6,5 @@ export * from "./pagination";
 export * from "./search";
 export * from "./storage";
 export * from "./time";
+export * from "./breadcrumbs";
+export * from "./seo";
