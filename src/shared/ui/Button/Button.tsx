@@ -1,22 +1,39 @@
-import type { ButtonHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { StyledButton } from "./Button.styled";
-type ButtonVariant = "primary" | "secondary" | "ghost";
 
-type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
+export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonSize = "sm" | "md" | "lg";
+
+export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  children: ReactNode;
   variant?: ButtonVariant;
-  isLoading?: boolean;
-};
+  size?: ButtonSize;
+  loading?: boolean;
+}
 
 export function Button({
   children,
   variant = "primary",
-  isLoading = false,
+  size = "md",
+  loading = false,
   disabled,
-  ...props
-}: Props) {
+  type = "button",
+  ...rest
+}: ButtonProps) {
+  const isDisabled = disabled || loading;
+
   return (
-    <StyledButton data-variant={variant} disabled={disabled || isLoading} {...props}>
-      {isLoading ? "..." : children}
+    <StyledButton
+      type={type}
+      $variant={variant}
+      $size={size}
+      $loading={loading}
+      disabled={isDisabled}
+      aria-busy={loading}
+      aria-disabled={isDisabled}
+      {...rest}
+    >
+      {children}
     </StyledButton>
   );
 }
