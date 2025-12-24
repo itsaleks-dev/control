@@ -7,6 +7,7 @@ import { AppLoader } from "@/shared/ui/AppLoader";
 import { ErrorState } from "@/shared/ui/ErrorState";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { HeroShowcase } from "./HeroShowcase";
+import { EditorialRail } from "./EditorialRail";
 
 export function HomePage() {
   const [products, setProducts] = useState<ProductPreview[]>([]);
@@ -39,8 +40,9 @@ export function HomePage() {
   }
 
   return (
-    <div>
+    <>
       <HeroShowcase />
-    </div>
+      <EditorialRail products={products.slice(0, 6)} />
+    </>
   );
 }
