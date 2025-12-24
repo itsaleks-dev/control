@@ -26,7 +26,7 @@ export const GlobalStyles = createGlobalStyle`
     body {
         font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
         background-color: transparent;
-        color: #ffffff;
+        color: #242424;
         -webkit-font-smoothing: antialiased;
     }
 

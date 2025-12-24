@@ -1,11 +1,12 @@
 import { Outlet } from "react-router-dom";
 
-import { PageContainer } from "@/shared/layout";
-import { Header } from "@/widgets/Header/Header";
-import { Breadcrumbs } from "@/widgets/Breadcrumbs";
 import { JsonLd } from "@/shared/lib/seo/JsonLd";
+import { PageContainer } from "@/shared";
+import { useBreadcrumbs } from "@/shared/lib";
 
-import { useBreadcrumbs } from "@/shared/lib/breadcrumbs/useBreadcrumbs";
+import { Header } from "@/widgets";
+import { Breadcrumbs } from "@/widgets";
+
 import { LayoutWrapper, Content } from "./AppLayout.styled";
 
 export function AppLayout() {

@@ -1,10 +1,11 @@
 import { MainLogo, Tagline } from "./Logo.styled";
+import { LOGO_TEXT as T } from "./Logo.text";
 
 export function Logo() {
   return (
     <MainLogo>
       <img src="/logo/logo_newsha.svg" alt="NEWSHA" />
-      <Tagline>Professional Hair Care</Tagline>
+      <Tagline>{T.SUBLOGO}</Tagline>
     </MainLogo>
   );
 }
