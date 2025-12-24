@@ -9,7 +9,7 @@ export const HeaderRoot = styled.header`
 
 export const HeaderInner = styled.div`
   ${({ theme }) => theme.mixins.gridHeader};
-  height: 100px;
+  height: 80px;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.laptopXL}) {
     height: 60px;

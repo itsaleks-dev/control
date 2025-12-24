@@ -4,10 +4,16 @@ import { NAVIGATION_TEXT as T } from "./Navigation.text";
 export function HeaderNav() {
   return (
     <S.Nav>
-      <a href="/catalog">{T.CATALOG}</a>
-      <a href="/catalog?need=repair">{T.NEEDS}</a>
-      <a href="/catalog?type=hair">{T.HAIR_TYPE}</a>
-      <a href="/page/about">{T.ABOUT}</a>
+      <S.NavItem data-has-arrow href="/catalog">
+        {T.CATALOG}
+      </S.NavItem>
+      <S.NavItem data-has-arrow href="/catalog?need=repair">
+        {T.NEEDS}
+      </S.NavItem>
+      <S.NavItem data-has-arrow href="/catalog?type=hair">
+        {T.HAIR_TYPE}
+      </S.NavItem>
+      <S.NavItem href="/page/about">{T.ABOUT}</S.NavItem>
     </S.Nav>
   );
 }

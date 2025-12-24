@@ -1,0 +1,1 @@
+export { VerticalNavStrip } from "./VerticalNavStrip";

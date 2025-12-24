@@ -1,0 +1,1 @@
+export { BigHero } from "./BigHero";

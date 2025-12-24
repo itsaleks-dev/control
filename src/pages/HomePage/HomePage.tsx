@@ -6,6 +6,7 @@ import type { ProductPreview } from "@/entities/products";
 import { AppLoader } from "@/shared/ui/AppLoader";
 import { ErrorState } from "@/shared/ui/ErrorState";
 import { EmptyState } from "@/shared/ui/EmptyState";
+import { HeroShowcase } from "./HeroShowcase";
 
 export function HomePage() {
   const [products, setProducts] = useState<ProductPreview[]>([]);
@@ -39,8 +40,7 @@ export function HomePage() {
 
   return (
     <div>
-      <h1>Home</h1>
-      <pre>{JSON.stringify(products, null, 2)}</pre>
+      <HeroShowcase />
     </div>
   );
 }
