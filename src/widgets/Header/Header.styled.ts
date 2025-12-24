@@ -1,10 +1,15 @@
-import styled from 'styled-components';
+import styled from "styled-components";
 
-export const HeaderRoot = styled.header``;
+export const HeaderRoot = styled.header`
+  backdrop-filter: blur(16px) saturate(160%);
+  background: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+`;
 
 export const HeaderInner = styled.div`
   ${({ theme }) => theme.mixins.gridHeader};
-  height: 80px;
+  height: 100px;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.laptopXL}) {
     height: 60px;
@@ -23,36 +28,6 @@ export const Logo = styled.div`
     @media (max-width: ${({ theme }) => theme.breakpoints.laptop}) {
       height: 18px;
     }
-  }
-`;
-
-export const Nav = styled.nav`
-  display: flex;
-  gap: 30px;
-
-  a {
-    position: relative;
-    font-size: 14px;
-    color: #111111;
-
-    &::after {
-      content: '';
-      position: absolute;
-      left: 0%;
-      bottom: -5px;
-      width: 0;
-      height: 1px;
-      background-color: ${({ theme }) => theme.colors.text.primary};
-      transition: width 0.2s ease-in-out;
-    }
-
-    &:hover::after {
-      width: 100%;
-    }
-  }
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.laptop}) {
-    display: none;
   }
 `;
 
@@ -76,14 +51,14 @@ export const Actions = styled.div`
       ${({ theme }) => theme.mixins.iconsSize};
       display: block;
 
-      filter: ${({ theme }) => (theme.mode === 'dark' ? 'invert(1) brightness(1.2)' : 'none')};
+      filter: ${({ theme }) => (theme.mode === "dark" ? "invert(1) brightness(1.2)" : "none")};
     }
   }
 `;
 
-export const LogoImg = styled.img<{ $size: 'sm' | 'md' }>`
+export const LogoImg = styled.img<{ $size: "sm" | "md" }>`
   display: block;
   content: url(${({ theme }) => theme.assets.logo});
-  height: ${({ $size }) => ($size === 'sm' ? '18px' : '22px')};
+  height: ${({ $size }) => ($size === "sm" ? "18px" : "22px")};
   transition: height 0.25s ease;
 `;

@@ -7,7 +7,6 @@ export * from "./ErrorBoundary";
 export * from "./ErrorState";
 export * from "./Form";
 export * from "./Input";
-export * from "./Logo";
 export * from "./Modal";
 export * from "./Pagination";
 export * from "./Select";
