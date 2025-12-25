@@ -1,0 +1,1 @@
+export { TopCategoriesGrid } from "./TopCategoriesGrid";

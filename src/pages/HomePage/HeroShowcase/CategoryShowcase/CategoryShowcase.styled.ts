@@ -71,7 +71,7 @@ export const Label = styled.div`
   letter-spacing: 0.35em;
   text-transform: uppercase;
   color: #fff;
-  border-radius: 12px;
+  border-radius: 8px;
 
   padding: 12px 18px;
 

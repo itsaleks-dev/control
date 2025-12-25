@@ -1,5 +1,5 @@
 export const BRAND_PHILOSOPHY_TEXT = {
-  EYEBROW: "ВОТ ЧТО НАС ОТЛИЧАЕТ",
+  EYEBROW: "Ось що нас відрізняє",
 
   ITEMS: [
     {

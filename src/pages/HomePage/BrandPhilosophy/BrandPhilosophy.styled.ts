@@ -7,7 +7,8 @@ export const Section = styled.section`
 
 export const Eyebrow = styled.div`
   display: inline-block;
-  padding: 8px 18px;
+  padding: 10px 80px;
+  border-radius: 8px;
   margin-bottom: 80px;
   background: #f2f1ef;
 
