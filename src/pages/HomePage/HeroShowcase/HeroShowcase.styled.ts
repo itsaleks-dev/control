@@ -2,7 +2,7 @@ import styled from "styled-components";
 
 export const Root = styled.section`
   height: 640px;
-  margin-top: 20px;
+  margin-top: 60px;
   border-radius: 12px;
   display: grid;
   grid-template-columns: 1fr 0.3fr 1fr;

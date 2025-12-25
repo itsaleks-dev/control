@@ -14,7 +14,7 @@ export const Rail = styled.div`
 `;
 
 export const Section = styled.section`
-  padding: 60px 0;
+  padding: 120px 0;
 `;
 
 export const Header = styled.div`

@@ -8,6 +8,7 @@ import { ErrorState } from "@/shared/ui/ErrorState";
 import { EmptyState } from "@/shared/ui/EmptyState";
 import { HeroShowcase } from "./HeroShowcase";
 import { EditorialRail } from "./EditorialRail";
+import { BrandPhilosophySection } from "./BrandPhilosophy";
 
 export function HomePage() {
   const [products, setProducts] = useState<ProductPreview[]>([]);
@@ -43,6 +44,7 @@ export function HomePage() {
     <>
       <HeroShowcase />
       <EditorialRail products={products.slice(0, 6)} />
+      <BrandPhilosophySection />
     </>
   );
 }

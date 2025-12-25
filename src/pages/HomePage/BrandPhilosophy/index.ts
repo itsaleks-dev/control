@@ -1,0 +1,1 @@
+export { BrandPhilosophySection } from "./BrandPhilosophy";
