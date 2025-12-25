@@ -9,6 +9,5 @@ export const Root = styled.section`
 
   background: #fff;
 
-  /* если хочешь “дороже” */
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
 `;

@@ -9,7 +9,7 @@ import { EmptyState } from "@/shared/ui/EmptyState";
 import { HeroShowcase } from "./HeroShowcase";
 import { EditorialRail } from "./EditorialRail";
 import { BrandPhilosophySection } from "./BrandPhilosophy";
-import { TopCategoriesGrid } from "./TopCategoriesGrid";
+import { BannersSection } from "./BannersSection";
 
 export function HomePage() {
   const [products, setProducts] = useState<ProductPreview[]>([]);
@@ -46,7 +46,7 @@ export function HomePage() {
       <HeroShowcase />
       <EditorialRail products={products.slice(0, 6)} />
       <BrandPhilosophySection />
-      <TopCategoriesGrid />
+      <BannersSection />
     </>
   );
 }
