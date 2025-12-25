@@ -10,6 +10,7 @@ import { HeroShowcase } from "./HeroShowcase";
 import { EditorialRail } from "./EditorialRail";
 import { BrandPhilosophySection } from "./BrandPhilosophy";
 import { BannersSection } from "./BannersSection";
+import { ReviewsPreview } from "./ReviewsPreview";
 
 export function HomePage() {
   const [products, setProducts] = useState<ProductPreview[]>([]);
@@ -47,6 +48,7 @@ export function HomePage() {
       <EditorialRail products={products.slice(0, 6)} />
       <BrandPhilosophySection />
       <BannersSection />
+      <ReviewsPreview />
     </>
   );
 }
