@@ -1,1 +1,1 @@
-export { HomePage } from "./HomePage.container";
+export { HomePage as default } from "./HomePage.container";

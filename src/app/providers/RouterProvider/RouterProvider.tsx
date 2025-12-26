@@ -1,10 +1,11 @@
 import { BrowserRouter } from "react-router-dom";
-import type { ReactNode } from "react";
+import { Suspense } from "react";
+import { AppLoader } from "@/shared";
 
-interface Props {
-  children: ReactNode;
-}
-
-export function RouterProvider({ children }: Props) {
-  return <BrowserRouter>{children}</BrowserRouter>;
+export function RouterProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <BrowserRouter>
+      <Suspense fallback={<AppLoader fullscreen />}>{children}</Suspense>
+    </BrowserRouter>
+  );
 }

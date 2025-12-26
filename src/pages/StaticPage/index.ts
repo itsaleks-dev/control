@@ -1,1 +1,1 @@
-export { StaticPage } from "./StaticPage";
+export { StaticPage as default } from "./StaticPage";

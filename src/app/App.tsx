@@ -1,12 +1,12 @@
 import { AppBootstrap } from "@/app/bootstrap";
-import { AppRoutes } from "@/app/routes/AppRoutes";
+import { AppRouter } from "@/app/routes/AppRouter";
 import { ScrollManager } from "./routing";
 
 export function App() {
   return (
     <AppBootstrap>
       <ScrollManager />
-      <AppRoutes />
+      <AppRouter />
     </AppBootstrap>
   );
 }

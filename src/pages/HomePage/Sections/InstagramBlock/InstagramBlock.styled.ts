@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const Section = styled.section`
-  padding: 160px 0;
+  padding: 60px 0;
   background: #fff;
   text-align: center;
 `;
@@ -63,4 +63,5 @@ export const Button = styled.a`
   font-size: 12px;
   text-transform: uppercase;
   text-decoration: none;
+  margin-bottom: 40px;
 `;

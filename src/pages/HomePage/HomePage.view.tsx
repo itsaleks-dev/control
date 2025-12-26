@@ -29,8 +29,8 @@ export function HomePageView({ products }: Props) {
       <BrandPhilosophySection />
       <BannersSection />
       <ReviewsPreview />
-      <CooperationBlock />
       <InstagramBlock />
+      <CooperationBlock />
     </>
   );
 }

@@ -2,10 +2,10 @@ import styled from "styled-components";
 
 export const Section = styled.section`
   color: #242424;
+  padding: 50px 0;
 `;
 
 export const Header = styled.div`
-  padding-bottom: 20px;
   color: #242424;
 `;
 
@@ -32,14 +32,6 @@ export const Root = styled.div`
 
   padding: 60px 0;
   border-radius: 12px;
-
-  background:
-    radial-gradient(1100px 380px at 50% 0%, rgba(255, 255, 255, 0.55), transparent 30%),
-    linear-gradient(180deg, #ece9e3 20%, #dedad2 80%, #cfcac2 100%);
-
-  box-shadow:
-    inset 0 6px 120px rgba(255, 255, 255, 0.9),
-    inset 0 -20px 120px rgba(0, 0, 0, 0.25);
 `;
 
 export const Left = styled.div`
@@ -47,7 +39,6 @@ export const Left = styled.div`
   flex-direction: column;
   justify-content: center;
   max-width: 560px;
-  margin-left: 40px;
   color: #1f1f1d;
 `;
 
@@ -69,7 +60,7 @@ export const Benefits = styled.ul`
     font-size: 16px;
     font-weight: 500;
     letter-spacing: 0.18em;
-    opacity: 0.85;
+    opacity: 0.6;
     color: #1f1f1d;
   }
 `;
@@ -81,7 +72,7 @@ export const Right = styled.div`
 
 export const Form = styled.form`
   width: 520px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(230, 226, 216, 0.95));
+
   backdrop-filter: blur(20px);
   border-radius: 26px;
   padding: 56px;

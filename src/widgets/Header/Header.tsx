@@ -1,5 +1,7 @@
 import { PageContainer } from "@/shared/layout";
-import { Logo, HeaderNav, Actions } from "./components";
+import { HeaderNav, Actions } from "./components";
+import { LogoLink } from "./components/Logo/LogoLink";
+
 import { HeaderRoot, HeaderInner } from "./Header.styled";
 
 export function Header() {
@@ -7,7 +9,7 @@ export function Header() {
     <HeaderRoot>
       <PageContainer>
         <HeaderInner>
-          <Logo />
+          <LogoLink />
           <HeaderNav />
           <Actions />
         </HeaderInner>
