@@ -1,11 +1,26 @@
+export type BreadcrumbLinkType = "internal" | "external" | "anchor";
+
+export type BreadcrumbSchemaMeta = {
+  position?: number;
+  itemId?: string;
+  url?: string;
+};
+
 export type BreadcrumbItem = {
   label: string;
   href?: string;
+
+  linkType?: BreadcrumbLinkType;
+  icon?: string;
+
   isActive?: boolean;
   hidden?: boolean;
-  linkType?: "internal" | "external";
+
+  meta?: Record<string, unknown>;
+  schema?: BreadcrumbSchemaMeta;
 };
 
-export type BreadcrumbsData = {
+export type Breadcrumb = {
   items: BreadcrumbItem[];
+  enableSchema?: boolean;
 };

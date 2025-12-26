@@ -2,7 +2,7 @@ import { Routes, Route } from "react-router-dom";
 
 import { AppLayout } from "@/app/layouts/AppLayout/AppLayout";
 
-import { HomePage } from "@/pages/HomePage/HomePage";
+import { HomePage } from "@/pages/HomePage/HomePage.view";
 import { CatalogPage } from "@/pages/CatalogPage/CatalogPage";
 import { ProductPage } from "@/pages/ProductPage/ProductPage";
 import CartPage from "@/pages/CartPage/CartPage";

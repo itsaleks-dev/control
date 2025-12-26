@@ -4,9 +4,7 @@ import { JsonLd } from "@/shared/lib/seo/JsonLd";
 import { PageContainer } from "@/shared";
 import { useBreadcrumbs } from "@/shared/lib";
 
-import { Header } from "@/widgets";
-import { Breadcrumbs } from "@/widgets";
-import { Footer } from "@/widgets/Footer";
+import { Header, Breadcrumbs, Footer } from "@/widgets";
 
 import { LayoutWrapper, Content } from "./AppLayout.styled";
 
