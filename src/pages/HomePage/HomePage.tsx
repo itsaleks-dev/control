@@ -11,6 +11,8 @@ import { EditorialRail } from "./EditorialRail";
 import { BrandPhilosophySection } from "./BrandPhilosophy";
 import { BannersSection } from "./BannersSection";
 import { ReviewsPreview } from "./ReviewsPreview";
+import { CooperationBlock } from "./CooperationBlock";
+import { InstagramBlock } from "./InstagramBlock";
 
 export function HomePage() {
   const [products, setProducts] = useState<ProductPreview[]>([]);
@@ -49,6 +51,8 @@ export function HomePage() {
       <BrandPhilosophySection />
       <BannersSection />
       <ReviewsPreview />
+      <CooperationBlock />
+      <InstagramBlock />
     </>
   );
 }

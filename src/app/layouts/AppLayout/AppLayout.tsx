@@ -6,6 +6,7 @@ import { useBreadcrumbs } from "@/shared/lib";
 
 import { Header } from "@/widgets";
 import { Breadcrumbs } from "@/widgets";
+import { Footer } from "@/widgets/Footer";
 
 import { LayoutWrapper, Content } from "./AppLayout.styled";
 
@@ -22,6 +23,7 @@ export function AppLayout() {
           <Outlet />
         </PageContainer>
       </Content>
+      <Footer />
     </LayoutWrapper>
   );
 }
