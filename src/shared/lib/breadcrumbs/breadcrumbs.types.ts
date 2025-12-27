@@ -9,13 +9,10 @@ export type BreadcrumbSchemaMeta = {
 export type BreadcrumbItem = {
   label: string;
   href?: string;
-
   linkType?: BreadcrumbLinkType;
   icon?: string;
-
   isActive?: boolean;
   hidden?: boolean;
-
   meta?: Record<string, unknown>;
   schema?: BreadcrumbSchemaMeta;
 };

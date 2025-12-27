@@ -1,9 +1,8 @@
-import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
 
-const AccountPage = lazy(() => import("@/pages/AccountPage"));
-const CartPage = lazy(() => import("@/pages/CartPage"));
-const CheckoutPage = lazy(() => import("@/pages/CheckoutPage"));
+import { AccountPage } from "@/pages";
+import { CartPage } from "@/pages";
+import { CheckoutPage } from "@/pages";
 
 export const privateRoutes: RouteObject[] = [
   { path: "account", element: <AccountPage /> },

@@ -1,1 +1,1 @@
-export { DeliveryPaymentPage as default } from "./DeliveryPaymentPage";
+export { DeliveryPaymentPage } from "./DeliveryPaymentPage";

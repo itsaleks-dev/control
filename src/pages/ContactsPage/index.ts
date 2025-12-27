@@ -1,1 +1,1 @@
-export { ContactsPage as default } from "./ContactsPage";
+export { ContactsPage } from "./ContactsPage";

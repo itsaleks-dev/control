@@ -1,1 +1,1 @@
-export { AccountPage as default } from "./AccountPage";
+export { AccountPage } from "./AccountPage";

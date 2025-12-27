@@ -1,1 +1,1 @@
-export { ReturnExchangePage as default } from "./ReturnExchangePage";
+export { ReturnExchangePage } from "./ReturnExchangePage";

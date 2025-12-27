@@ -1,1 +1,1 @@
-export { CheckoutPage as default } from "./CheckoutPage";
+export { CheckoutPage } from "./CheckoutPage";

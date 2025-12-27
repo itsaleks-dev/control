@@ -1,5 +1,6 @@
-import type { BreadcrumbsData } from "./breadcrumbs.types";
+import type { Breadcrumb } from "./breadcrumbs.types";
 import type { Product, Category } from "@/entities";
+import { NAV_PAGES } from "@/shared/config/navigation";
 
 type Params = {
   pathname: string;
@@ -8,25 +9,25 @@ type Params = {
   category?: Category;
 };
 
-export function buildBreadcrumbs({ pathname, params, product, category }: Params): BreadcrumbsData {
-  const items: BreadcrumbsData["items"] = [];
+export function buildBreadcrumbs({ pathname, params, product, category }: Params): Breadcrumb {
+  const items: Breadcrumb["items"] = [];
 
-  // Home
-  items.push({
-    label: "Головна",
-    href: "/",
-  });
+  items.push({ label: NAV_PAGES["/"], href: "/" });
 
-  // Catalog root
+  const staticLabel = NAV_PAGES[pathname];
+  if (staticLabel && pathname !== "/") {
+    items.push({ label: staticLabel, isActive: true });
+    return { items };
+  }
+
   if (pathname.startsWith("/catalog")) {
     items.push({
-      label: "Каталог",
+      label: NAV_PAGES["/catalog"],
       href: "/catalog",
       isActive: pathname === "/catalog",
     });
   }
 
-  // Category page
   if (category) {
     items.push({
       label: category.name,
@@ -35,15 +36,10 @@ export function buildBreadcrumbs({ pathname, params, product, category }: Params
     });
   }
 
-  // Product page
   if (product) {
-    items.push({
-      label: product.name,
-      isActive: true,
-    });
+    items.push({ label: product.name, isActive: true });
   }
 
-  // Static page
   if (pathname.startsWith("/page") && params?.slug) {
     items.push({
       label: params.slug.replace(/-/g, " "),

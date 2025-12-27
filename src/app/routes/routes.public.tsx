@@ -1,16 +1,15 @@
-import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
 
-const HomePage = lazy(() => import("@/pages/HomePage"));
-const CatalogPage = lazy(() => import("@/pages/CatalogPage"));
-const ProductPage = lazy(() => import("@/pages/ProductPage"));
-const StaticPage = lazy(() => import("@/pages/StaticPage"));
-const ContactsPage = lazy(() => import("@/pages/ContactsPage"));
-const CooperationPage = lazy(() => import("@/pages/CooperationPage"));
-const DeliveryPaymentPage = lazy(() => import("@/pages/DeliveryPaymentPage"));
-const ReturnExchangePage = lazy(() => import("@/pages/ReturnExchangePage"));
-const PublicOfferPage = lazy(() => import("@/pages/PublicOfferPage"));
-const PrivacyPolicyPage = lazy(() => import("@/pages/PrivacyPolicyPage"));
+import { HomePage } from "@/pages";
+import { CatalogPage } from "@/pages";
+import { ProductPage } from "@/pages";
+import { StaticPage } from "@/pages";
+import { ContactsPage } from "@/pages";
+import { CooperationPage } from "@/pages";
+import { DeliveryPaymentPage } from "@/pages";
+import { ReturnExchangePage } from "@/pages";
+import { PublicOfferPage } from "@/pages";
+import { PrivacyPolicyPage } from "@/pages";
 
 export const publicRoutes: RouteObject[] = [
   { index: true, element: <HomePage /> },

@@ -1,6 +1,5 @@
-import { lazy } from "react";
 import { RouteObject } from "react-router-dom";
 
-const AdminPage = lazy(() => import("@/pages/AdminPage"));
+import { AdminPage } from "@/pages";
 
 export const adminRoutes: RouteObject[] = [{ path: "admin", element: <AdminPage /> }];

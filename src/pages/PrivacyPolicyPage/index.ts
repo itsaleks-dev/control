@@ -1,1 +1,1 @@
-export { PrivacyPolicyPage as default } from "./PrivacyPolicyPage";
+export { PrivacyPolicyPage } from "./PrivacyPolicyPage";

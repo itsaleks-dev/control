@@ -1,1 +1,1 @@
-export { Error403Page as default } from "./Error403Page";
+export { Error403Page } from "./Error403Page";

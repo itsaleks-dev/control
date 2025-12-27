@@ -1,11 +1,11 @@
-import type { BreadcrumbsData } from "./breadcrumbs.types";
+import type { Breadcrumb } from "./breadcrumbs.types";
 
-export function buildBreadcrumbsSchema(breadcrumbs: BreadcrumbsData, origin: string) {
+export function buildBreadcrumbsSchema(breadcrumbs: Breadcrumb, origin: string) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: breadcrumbs.items
-      .filter((i) => i.href)
+      .filter((i): i is Required<typeof i> => Boolean(i.href))
       .map((item, index) => ({
         "@type": "ListItem",
         position: index + 1,

@@ -1,1 +1,1 @@
-export { CatalogPage as default } from "./CatalogPage";
+export { CatalogPage } from "./CatalogPage";

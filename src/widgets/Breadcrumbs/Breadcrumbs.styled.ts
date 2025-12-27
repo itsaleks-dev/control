@@ -1,7 +1,7 @@
 import styled from "styled-components";
 
 export const Wrapper = styled.nav`
-  margin-bottom: 16px;
+  margin: 20px 0;
 `;
 
 export const List = styled.ol`

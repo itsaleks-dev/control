@@ -1,1 +1,1 @@
-export { PublicOfferPage as default } from "./PublicOfferPage";
+export { PublicOfferPage } from "./PublicOfferPage";
