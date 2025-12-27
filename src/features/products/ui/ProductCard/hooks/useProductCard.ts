@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, MouseEvent, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 
 import { useAppDispatch } from "@/app/store/hooks";
 import { addToCart } from "@/features/cart/model";
@@ -47,25 +47,21 @@ export function useProductCard(product: ProductPreview) {
   const totalPrice = unitPrice * qty;
   const canBuy = selectedVolume?.inStock !== false;
 
-  const handleBuy = useCallback(
-    (e: MouseEvent<HTMLButtonElement>) => {
-      e.preventDefault();
-      if (!selected || !canBuy) return;
+  const handleBuy = useCallback(() => {
+    if (!selected || !canBuy) return;
 
-      animateFlyToCart(imgRef.current);
+    animateFlyToCart(imgRef.current);
 
-      dispatch(
-        addToCart({
-          productId: product.id,
-          volumeValue: selected,
-          qty,
-        }),
-      );
+    dispatch(
+      addToCart({
+        productId: product.id,
+        volumeValue: selected,
+        qty,
+      }),
+    );
 
-      toast.success(TOAST_ADDED_TO_CART);
-    },
-    [dispatch, product.id, selected, qty, canBuy, toast],
-  );
+    toast.success(TOAST_ADDED_TO_CART);
+  }, [dispatch, product.id, selected, qty, canBuy, toast]);
 
   useEffect(() => {
     if (!qtyRef.current) return;

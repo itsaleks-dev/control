@@ -9,6 +9,7 @@ import type { ProductPreview } from "@/entities";
 
 import { VolumeSelectorList } from "./components";
 import { useWishlist } from "@/features/wishlist/useWishlist";
+import { useAnalytics } from "@/app/providers/AnalyticsProvider/AnalyticsContext";
 
 import {
   Card,
@@ -62,6 +63,8 @@ export function ProductCard({
   const volumes = product.volumes ?? [];
   const tags = product.tags ?? [];
 
+  const analytics = useAnalytics();
+
   return (
     <Card>
       <ImageWrapper>
@@ -109,7 +112,22 @@ export function ProductCard({
         )}
 
         <ActionsRow>
-          <BuyButton type="button" disabled={!canBuy} onClick={handleBuy}>
+          <BuyButton
+            type="button"
+            disabled={!canBuy}
+            onClick={(e: React.MouseEvent<HTMLButtonElement>) => {
+              e.preventDefault();
+
+              handleBuy();
+
+              analytics.track({
+                type: "add_to_cart",
+                productId: product.id,
+                price: totalPrice,
+                qty,
+              });
+            }}
+          >
             {PRODUCT_CARD_TEXT.BUY}
           </BuyButton>
 
