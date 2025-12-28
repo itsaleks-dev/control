@@ -29,8 +29,14 @@ export function UserStatusButton() {
   const label = role === USER_ROLES.ADMIN ? "Admin" : isAuth ? "Мій кабінет" : "Увійти";
 
   return (
-    <S.Button onClick={onClick}>
-      <span>{label}</span>
-    </S.Button>
+    <S.Wrapper>
+      <S.Button onClick={onClick}>
+        <span>{label}</span>
+      </S.Button>
+
+      <S.IconButton onClick={onClick}>
+        <img src="/icons/user.svg" alt="User" />
+      </S.IconButton>
+    </S.Wrapper>
   );
 }

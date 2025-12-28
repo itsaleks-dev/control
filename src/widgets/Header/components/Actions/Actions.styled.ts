@@ -6,8 +6,6 @@ export const Root = styled.div`
   gap: 16px;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.laptop}) {
-    [data-theme-toggle] {
-      display: none;
-    }
+    gap: 6px;
   }
 `;

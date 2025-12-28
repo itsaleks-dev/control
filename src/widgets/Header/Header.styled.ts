@@ -3,13 +3,12 @@ import styled from "styled-components";
 export const HeaderRoot = styled.header`
   backdrop-filter: blur(16px) saturate(160%);
   background: rgba(255, 255, 255, 0.85);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
 `;
 
 export const HeaderInner = styled.div`
   ${({ theme }) => theme.mixins.gridHeader};
-  height: 80px;
+  height: 100px;
 
   @media (max-width: ${({ theme }) => theme.breakpoints.laptopXL}) {
     height: 60px;

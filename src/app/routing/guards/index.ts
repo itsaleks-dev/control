@@ -1,0 +1,1 @@
+export { AdminGuardLayout } from "./AdminGuardLayout";

@@ -5,6 +5,7 @@ import { PageContainer } from "@/shared";
 import { useBreadcrumbs } from "@/shared/lib";
 
 import { Header, Breadcrumbs, Footer } from "@/widgets";
+import { MobileSearch } from "@/features/search/ui/MobileSearch/MobileSearch";
 
 import { LayoutWrapper, Content } from "./AppLayout.styled";
 
@@ -14,6 +15,8 @@ export function AppLayout() {
   return (
     <LayoutWrapper>
       <Header />
+      <MobileSearch />
+
       <Content>
         <PageContainer>
           <JsonLd data={schema} />

@@ -20,6 +20,7 @@ export const colorsDark = {
     placeholder: "#777777",
     inverse: "#000000",
     error: "#ff6b6b",
+    soft: "#777777",
 
     rating: {
       star: "#f6b900",

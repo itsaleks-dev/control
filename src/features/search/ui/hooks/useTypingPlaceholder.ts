@@ -14,6 +14,7 @@ export function useTypingPlaceholder(
     if (!enabled || list.length === 0) {
       setTyped("");
       setChar(0);
+      setIndex(0);
       return;
     }
 

@@ -9,7 +9,7 @@ export const store = configureStore({
   middleware: (getDefault) =>
     getDefault({
       serializableCheck: false,
-    }).concat(reduxErrorMiddleware), // ← БЕЗ ()
+    }).concat(reduxErrorMiddleware),
 });
 
 export type AppDispatch = typeof store.dispatch;

@@ -7,8 +7,13 @@ export const Button = styled.button`
   padding: 0;
 
   img {
-    ${({ theme }) => theme.mixins.iconsSize};
+    width: 36px;
+    height: 36px;
     display: block;
     filter: ${({ theme }) => (theme.mode === "dark" ? "invert(1) brightness(1.2)" : "none")};
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.laptop}) {
+    display: none;
   }
 `;
