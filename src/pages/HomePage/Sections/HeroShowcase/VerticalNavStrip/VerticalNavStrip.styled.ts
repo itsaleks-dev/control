@@ -23,6 +23,11 @@ export const Root = styled.div`
 
   position: relative;
   overflow: hidden;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    display: flex;
+    flex-direction: column;
+  }
 `;
 
 export const Nav = styled.div`
@@ -40,6 +45,11 @@ export const Nav = styled.div`
   @media (prefers-reduced-motion: reduce) {
     opacity: 1;
     animation: none;
+  }
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    flex-direction: row;
+    padding: 18px;
   }
 `;
 

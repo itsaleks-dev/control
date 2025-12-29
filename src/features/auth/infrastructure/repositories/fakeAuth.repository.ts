@@ -1,34 +1,11 @@
-import { getUsersApi } from "@/shared/api";
-
 import type { IAuthRepository } from "@/features/auth/domain";
 import type { AuthSession } from "@/features/auth/domain";
-
-const AUTH_RULES = {
-  MIN_PASSWORD_LENGTH: 6,
-} as const;
-
-const AUTH_MESSAGES = {
-  PASSWORD_TOO_SHORT: "Пароль має містити мінімум 6 символів",
-} as const;
+import { mockAuthSession } from "@/shared/mocks/auth/mockAuthSession";
+import { AUTH_STORAGE_KEY } from "@/features/auth/config";
 
 export class FakeAuthRepository implements IAuthRepository {
-  private api = getUsersApi();
-
   async login(email: string, password: string): Promise<AuthSession> {
-    if (!password || password.length < AUTH_RULES.MIN_PASSWORD_LENGTH) {
-      throw new Error(AUTH_MESSAGES.PASSWORD_TOO_SHORT);
-    }
-
-    const user = await this.api.loginByEmail(email);
-    const token = `fake-${user.id}-${Date.now()}`;
-
-    return {
-      user: {
-        ...user,
-        wishlist: user.wishlist ?? [],
-      },
-      token,
-    };
+    return mockAuthSession.login(email, password);
   }
 
   async register(
@@ -37,17 +14,28 @@ export class FakeAuthRepository implements IAuthRepository {
     email: string,
     password: string,
   ): Promise<AuthSession> {
-    if (!password || password.length < AUTH_RULES.MIN_PASSWORD_LENGTH) {
-      throw new Error(AUTH_MESSAGES.PASSWORD_TOO_SHORT);
+    return mockAuthSession.register(name, email, password);
+  }
+
+  async restoreSession(): Promise<AuthSession | null> {
+    try {
+      const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+      if (!raw) return null;
+      const { token } = JSON.parse(raw);
+      return mockAuthSession.restore(token);
+    } catch {
+      return null;
     }
-
-    const user = await this.api.publicRegister(name, email, password);
-    const token = `fake-${user.id}-${Date.now()}`;
-
-    return { user, token };
   }
 
   async logout(): Promise<void> {
-    await this.api.logout();
+    try {
+      const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+      if (raw) {
+        const { token } = JSON.parse(raw);
+        await mockAuthSession.logout(token);
+      }
+      localStorage.removeItem(AUTH_STORAGE_KEY);
+    } catch {}
   }
 }

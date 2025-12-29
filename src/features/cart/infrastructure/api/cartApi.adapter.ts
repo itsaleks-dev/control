@@ -1,24 +1,17 @@
-import { getUsersApi } from "@/shared/api";
-
 import type { CartItem, CartRepository } from "@/features/cart/domain";
-import { CartLocalStorageAdapter } from "../storage/cartLocalStorage.adapter";
+import { getUsersApi } from "@/shared/api";
+import { mockCartApi } from "@/shared/mocks/cart/cart.mock";
 
 export class CartApiAdapter implements CartRepository {
-  private ls = new CartLocalStorageAdapter();
-
-  private async getCurrentUser() {
+  private async getUserId(): Promise<string> {
     const api = getUsersApi();
-    return api.getCurrentUser();
+    const user = await api.getCurrentUser();
+    return user.id;
   }
 
   async getCart(): Promise<CartItem[]> {
-    const user = await this.getCurrentUser();
-
-    if (user.role === "guest") {
-      return this.ls.getCart();
-    }
-
-    return user.cart;
+    const userId = await this.getUserId();
+    return mockCartApi.get(userId);
   }
 
   async addToCart(payload: {
@@ -26,35 +19,17 @@ export class CartApiAdapter implements CartRepository {
     volumeValue: number;
     qty: number;
   }): Promise<CartItem[]> {
-    const user = await this.getCurrentUser();
-    const api = getUsersApi();
-
-    if (user.role === "guest") {
-      return this.ls.addToCart(payload);
-    }
-
-    return api.addToCart(payload);
+    const userId = await this.getUserId();
+    return mockCartApi.add(userId, payload);
   }
 
   async removeFromCart(payload: { productId: string; volumeValue: number }): Promise<CartItem[]> {
-    const user = await this.getCurrentUser();
-    const api = getUsersApi();
-
-    if (user.role === "guest") {
-      return this.ls.removeFromCart(payload);
-    }
-
-    return api.removeFromCart(payload);
+    const userId = await this.getUserId();
+    return mockCartApi.remove(userId, payload.productId, payload.volumeValue);
   }
 
   async clearCart(): Promise<CartItem[]> {
-    const user = await this.getCurrentUser();
-    const api = getUsersApi();
-
-    if (user.role === "guest") {
-      return this.ls.clearCart();
-    }
-
-    return api.clearCart();
+    const userId = await this.getUserId();
+    return mockCartApi.clear(userId);
   }
 }

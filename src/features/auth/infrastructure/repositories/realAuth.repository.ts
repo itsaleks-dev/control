@@ -1,12 +1,9 @@
 import type { IAuthRepository } from "@/features/auth/domain";
 import type { AuthSession } from "@/features/auth/domain/entities/authSession.entity";
-
 import { USER_ROLES, type User } from "@/entities/user";
 
 export class RealAuthRepository implements IAuthRepository {
   async login(email: string, _password: string): Promise<AuthSession> {
-    console.warn("[RealAuthRepository] login() — stub implementation");
-
     const user: User = {
       id: "stub-1",
       name: "Demo User",
@@ -16,10 +13,7 @@ export class RealAuthRepository implements IAuthRepository {
       wishlist: [],
     };
 
-    return {
-      user,
-      token: "stub-real-token",
-    };
+    return { user, token: "stub-real-token" };
   }
 
   async register(
@@ -28,8 +22,6 @@ export class RealAuthRepository implements IAuthRepository {
     email: string,
     _password: string,
   ): Promise<AuthSession> {
-    console.warn("[RealAuthRepository] register() — stub implementation");
-
     const user: User = {
       id: "stub-registered",
       name,
@@ -39,13 +31,12 @@ export class RealAuthRepository implements IAuthRepository {
       wishlist: [],
     };
 
-    return {
-      user,
-      token: "stub-real-token",
-    };
+    return { user, token: "stub-real-token" };
   }
 
-  async logout(): Promise<void> {
-    console.warn("[RealAuthRepository] logout() — stub implementation");
+  async restoreSession(): Promise<AuthSession | null> {
+    return null; // real backend later
   }
+
+  async logout(): Promise<void> {}
 }

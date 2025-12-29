@@ -31,6 +31,10 @@ export const Root = styled.section`
   position: relative;
   height: 100%;
   overflow: visible;
+
+  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
+    height: 80%;
+  }
 `;
 
 export const Grid = styled.div`

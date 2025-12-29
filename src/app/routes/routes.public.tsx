@@ -10,6 +10,7 @@ import { DeliveryPaymentPage } from "@/pages";
 import { ReturnExchangePage } from "@/pages";
 import { PublicOfferPage } from "@/pages";
 import { PrivacyPolicyPage } from "@/pages";
+import { AboutPage } from "@/pages";
 
 export const publicRoutes: RouteObject[] = [
   { index: true, element: <HomePage /> },
@@ -22,4 +23,5 @@ export const publicRoutes: RouteObject[] = [
   { path: "returns", element: <ReturnExchangePage /> },
   { path: "offer", element: <PublicOfferPage /> },
   { path: "privacy", element: <PrivacyPolicyPage /> },
+  { path: "about", element: <AboutPage /> },
 ];

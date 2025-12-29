@@ -8,14 +8,15 @@ export function Footer() {
       <PageContainer>
         <S.FooterInner>
           <div>
-            <S.FooterLogo>{T.BRAND}</S.FooterLogo>
+            <S.FooterLogo>
+              <img src="/logo/logo_newsha.svg" alt="Newsha" />
+            </S.FooterLogo>
             <S.FooterText>
               {T.SCHEDULE.TITLE}
               <br />
               {T.SCHEDULE.WEEKDAYS}
               <br />
               {T.SCHEDULE.WEEKEND}
-              <br />
               <br />
               {T.SCHEDULE.PHONE_LABEL}
             </S.FooterText>

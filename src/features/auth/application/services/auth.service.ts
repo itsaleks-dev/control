@@ -1,8 +1,6 @@
 import type { LoginDTO } from "../login.dto";
 import type { RegisterDTO } from "../register.dto";
-
 import { AUTH_STORAGE_KEY } from "@/features/auth/config";
-
 import type { AuthSession, IAuthRepository } from "@/features/auth/domain";
 
 export class AuthService {
@@ -23,20 +21,6 @@ export class AuthService {
     } catch {}
   }
 
-  private loadSession(): AuthSession | null {
-    try {
-      const raw = localStorage.getItem(this.storageKey);
-      if (!raw) return null;
-
-      const parsed = JSON.parse(raw) as AuthSession;
-      if (!parsed?.user || !parsed?.token) return null;
-
-      return parsed;
-    } catch {
-      return null;
-    }
-  }
-
   async login(dto: LoginDTO): Promise<AuthSession> {
     const session = await this.repository.login(dto.email, dto.password);
     this.saveSession(session);
@@ -49,12 +33,14 @@ export class AuthService {
     return session;
   }
 
+  async restoreSession(): Promise<AuthSession | null> {
+    const session = await this.repository.restoreSession();
+    if (session) this.saveSession(session);
+    return session;
+  }
+
   async logout(): Promise<void> {
     await this.repository.logout();
     this.clearSession();
-  }
-
-  restoreSession(): AuthSession | null {
-    return this.loadSession();
   }
 }
