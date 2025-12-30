@@ -1,15 +1,12 @@
-import { ProductVolume, type ProductVolumeOption } from "@/entities/products";
-import type { Product, ProductGallery } from "@/entities/products";
-import { enrichProductWithAutoTags } from "@/entities/products";
-import { generateVolumeLabel } from "@/entities/products";
-
+import type { Product, ProductGallery, ProductVolumeOption } from "@/entities/products";
+import { enrichProductWithAutoTags, generateVolumeLabel, ProductVolume } from "@/entities/products";
 import type { CatalogCategorySlug } from "@/entities/category";
+
 import { MOCK_PRODUCT_TEXT } from "./product.mock.text";
 
 let productCounter = 1;
 
 const random = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
-
 const pick = <T>(arr: readonly T[]) => arr[Math.floor(Math.random() * arr.length)];
 
 function mockVolume(value: ProductVolume, basePrice: number): ProductVolumeOption {
@@ -69,12 +66,6 @@ export function mockProduct(
       mockVolume(v, basePrice),
     );
 
-  const shortDescription = pick(MOCK_PRODUCT_TEXT.SHORT_DESCRIPTIONS);
-  const description = pick(MOCK_PRODUCT_TEXT.DESCRIPTIONS);
-  const howToUse = pick(MOCK_PRODUCT_TEXT.HOW_TO_USE);
-  const effects = pick(MOCK_PRODUCT_TEXT.EFFECTS);
-  const ingredients = pick(MOCK_PRODUCT_TEXT.INGREDIENTS);
-
   const product: Product = {
     id,
     code: `NH-${id}`,
@@ -83,32 +74,26 @@ export function mockProduct(
     nameUa: name,
     slug,
     categoryId: category,
-
     gallery: mockGallery(slug),
     image: `/images/products/${slug}.webp`,
-
     basePrice,
     baseOldPrice: basePrice + random(40, 120),
-
-    shortDescription,
-    description,
-    howToUse,
-    effects,
-    ingredients,
-
+    shortDescription: pick(MOCK_PRODUCT_TEXT.SHORT_DESCRIPTIONS),
+    description: pick(MOCK_PRODUCT_TEXT.DESCRIPTIONS),
+    howToUse: pick(MOCK_PRODUCT_TEXT.HOW_TO_USE),
+    effects: pick(MOCK_PRODUCT_TEXT.EFFECTS),
+    ingredients: pick(MOCK_PRODUCT_TEXT.INGREDIENTS),
     volumes,
     isNew: Math.random() > 0.7,
     isBestseller: Math.random() > 0.6,
     isActive: true,
     reviewStats: mockReviews(),
-
     seo: {
       title: name,
       description: `Купити ${name} з доставкою по Україні`,
       keywords: [...MOCK_PRODUCT_TEXT.SEO_KEYWORDS],
       ogImage: `/images/products/${slug}.webp`,
     },
-
     tags: ["newsha", "hair"],
   };
 

@@ -1,8 +1,11 @@
 import { useNavigate } from "react-router-dom";
+
 import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
-import { selectUserRole, selectIsAuthenticated } from "@/features/auth/model/auth.selectors";
-import { openAuthModal } from "@/features/auth";
+
 import { USER_ROLES } from "@/entities/user";
+
+import { selectUserRole, selectIsAuthenticated } from "@/features/auth/model";
+import { openLogin } from "@/features/auth/model";
 
 import * as S from "./UserStatusButton.styled";
 
@@ -15,7 +18,7 @@ export function UserStatusButton() {
 
   const onClick = () => {
     if (!isAuth) {
-      dispatch(openAuthModal("login"));
+      dispatch(openLogin());
       return;
     }
 

@@ -6,7 +6,7 @@ import {
   clearCartUseCase,
 } from "@/features/cart/domain";
 
-import type { CartItem } from "@/entities";
+import type { CartItem } from "@/entities/cart";
 
 export function createCartService() {
   const repository = new CartApiAdapter();

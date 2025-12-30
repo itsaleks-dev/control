@@ -1,4 +1,5 @@
-import type { SearchRepository, SearchParams, SearchResult } from "../types";
+import type { SearchRepository, SearchParams } from "@/features/search/domain";
+import type { SearchResult } from "@/features/search/domain";
 
 export type SearchProductsUseCase = (params: SearchParams) => Promise<SearchResult[]>;
 

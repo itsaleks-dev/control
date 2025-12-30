@@ -1,7 +1,8 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+
 import type { Category } from "@/entities/category";
 
-import { categoriesApi } from "@/shared/api";
+import { categoriesApi } from "@/shared/fakeApi";
 
 export const fetchCategories = createAsyncThunk("categories/fetch", async () => {
   return await categoriesApi.getCategories();

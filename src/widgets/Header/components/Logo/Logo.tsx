@@ -1,5 +1,6 @@
-import { MainLogo, Tagline } from "./Logo.styled";
 import { LOGO_TEXT as T } from "./Logo.text";
+
+import { MainLogo, Tagline } from "./Logo.styled";
 
 export function Logo() {
   return (

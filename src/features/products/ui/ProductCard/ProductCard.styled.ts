@@ -29,10 +29,6 @@ export const CardLink = styled(Link)`
   z-index: 1;
 `;
 
-/**
- * ❌ aspect-ratio убрали
- * ✅ padding-hack — стабильнее при resize
- */
 export const ImageWrapper = styled.div`
   position: relative;
   width: 100%;

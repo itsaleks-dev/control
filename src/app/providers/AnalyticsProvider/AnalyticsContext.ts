@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
-import { AnalyticsEvent } from "@/shared/lib/analytics/analytics.types";
+
+import { AnalyticsEvent } from "@/shared/lib/analytics";
 
 export type AnalyticsContextValue = {
   track: (event: AnalyticsEvent) => void;

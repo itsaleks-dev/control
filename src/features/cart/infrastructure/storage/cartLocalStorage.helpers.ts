@@ -1,4 +1,4 @@
-import type { CartItem } from "@/entities";
+import type { CartItem } from "@/entities/cart";
 
 const LS_KEY = "newsha_cart";
 

@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import type { CartItem } from "@/entities";
+import type { CartItem } from "@/entities/cart";
+
 import { fetchCart, addToCart, removeFromCart, clearCart } from "./cart.thunks";
 
 interface CartState {

@@ -1,4 +1,5 @@
-export type { LoginDTO } from "./login.dto";
-export type { RegisterDTO } from "./register.dto";
+export type { LoginDTO } from "./dto";
+export type { RegisterDTO } from "./dto";
 
-export * from "./services";
+export { AuthService } from "./services";
+export { createAuthService } from "./services";

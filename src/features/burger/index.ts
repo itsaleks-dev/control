@@ -1,3 +1,4 @@
-export { openBurger, closeBurger } from "./burgerUI.slice";
-export { selectBurgerOpen } from "./burgerUI.selectors";
-export { burgerUIReducer } from "./burgerUI.slice";
+export { BurgerMenu } from "./ui";
+
+export { burgerUIReducer, openBurger, closeBurger, toggleBurger, toggleExpanded } from "./model";
+export { selectBurgerOpen, selectBurgerExpanded } from "./model";

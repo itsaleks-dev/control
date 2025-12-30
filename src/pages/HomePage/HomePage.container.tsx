@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import type { ProductPreview } from "@/entities";
 
-import { productsApi, AppLoader, ErrorState } from "@/shared";
+import { AppLoader, ErrorState } from "@/shared";
+import { productsApi } from "@/shared/fakeApi";
 
 import { HomePageView } from "./HomePage.view";
 

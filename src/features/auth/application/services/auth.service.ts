@@ -1,7 +1,8 @@
-import type { LoginDTO } from "../login.dto";
-import type { RegisterDTO } from "../register.dto";
+import type { LoginDTO, RegisterDTO } from "@/features/auth/application/dto";
 import { AUTH_STORAGE_KEY } from "@/features/auth/config";
 import type { AuthSession, IAuthRepository } from "@/features/auth/domain";
+
+import { USER_ROLES } from "@/entities";
 
 export class AuthService {
   constructor(
@@ -35,7 +36,14 @@ export class AuthService {
 
   async restoreSession(): Promise<AuthSession | null> {
     const session = await this.repository.restoreSession();
-    if (session) this.saveSession(session);
+
+    if (!session) return null;
+
+    if (!Object.values(USER_ROLES).includes(session.user.role)) {
+      return null;
+    }
+
+    this.saveSession(session);
     return session;
   }
 

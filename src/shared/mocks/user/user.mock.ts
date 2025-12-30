@@ -3,7 +3,6 @@ import { USER_ROLES, type User } from "@/entities/user";
 let userCounter = 1;
 
 const createId = () => `u-${userCounter++}`;
-
 const avatar = (id: string) => `/images/avatars/${id}.webp`;
 
 export function mockUser(overrides: Partial<User> = {}): User {

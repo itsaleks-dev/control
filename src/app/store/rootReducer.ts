@@ -6,9 +6,9 @@ import { categoryReducer } from "@/features/categories/model/category.slice";
 import { productReducer } from "@/features/products/model/product.slice";
 import { authUIReducer } from "@/features/auth/model/authUI.slice";
 import { authReducer } from "@/features/auth/model/auth.slice";
-import { burgerUIReducer } from "@/features/burger/burgerUI.slice";
+import { burgerUIReducer } from "@/features/burger/model";
 import { consultationUIReducer } from "@/features/consultation";
-import { menuUIReducer } from "@/features/menu";
+import { megaMenuReducer } from "@/features/navigation";
 import { searchReducer } from "@/features/search/model";
 
 export const rootReducer = combineReducers({
@@ -20,7 +20,7 @@ export const rootReducer = combineReducers({
   auth: authReducer,
   burgerUI: burgerUIReducer,
   consultationUI: consultationUIReducer,
-  menuUI: menuUIReducer,
+  megaMenu: megaMenuReducer,
   search: searchReducer,
 });
 

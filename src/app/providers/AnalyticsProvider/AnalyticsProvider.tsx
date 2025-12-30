@@ -1,5 +1,6 @@
 import { AnalyticsContext } from "./AnalyticsContext";
-import { analyticsClient } from "@/shared/lib/analytics/analytics.client";
+
+import { analyticsClient } from "@/shared/lib/analytics";
 
 export function AnalyticsProvider({ children }: { children: React.ReactNode }) {
   return (

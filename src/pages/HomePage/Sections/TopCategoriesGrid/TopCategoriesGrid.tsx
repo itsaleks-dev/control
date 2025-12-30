@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Category } from "@/entities";
-import { categoriesApi } from "@/shared/api/fakeApi";
+import { categoriesApi } from "@/shared/fakeApi";
 import * as S from "./TopCategoriesGrid.styled";
 import { TOP_CATEGORIES_TEXT as T } from "./TopCategoriesGrid.text";
 

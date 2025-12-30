@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
+
 import { Logo } from "./Logo";
+
 import { prefetch } from "@/shared/lib/prefetch";
-import { productsApi } from "@/shared";
+import { productsApi } from "@/shared/fakeApi/Products";
 
 export function LogoLink() {
   return (

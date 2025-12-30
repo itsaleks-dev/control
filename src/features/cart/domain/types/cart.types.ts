@@ -1,5 +1,4 @@
-import type { CartItem as SharedCartItem } from "@/entities";
-import type { User } from "@/entities";
+import type { CartItem as SharedCartItem, User } from "@/entities/user";
 
 export type CartItem = SharedCartItem;
 

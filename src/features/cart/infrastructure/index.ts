@@ -1,2 +1,2 @@
-export * from "./storage";
-export * from "./api";
+export { CartApiAdapter } from "./api";
+export { CartLocalStorageAdapter } from "./storage";

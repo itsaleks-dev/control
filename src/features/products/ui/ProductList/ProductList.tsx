@@ -1,20 +1,48 @@
-// features/products/ui/ProductList/ProductList.tsx
+import { ProductCard } from "@/features/products/ui/ProductCard";
+
 import { useProductList } from "./hooks";
-import { ProductCard } from "../ProductCard/ProductCard";
 
 import { PRODUCT_LIST_TEXT } from "./ProductList.text";
 
 import {
-  SectionHeader,
-  SectionTitle,
   PageSection,
   Inner,
+  SectionHeader,
+  SectionTitle,
   Grid,
   EmptyState,
 } from "./ProductList.styled";
 
 export function ProductList() {
   const { products, status, isEmpty } = useProductList();
+
+  if (status === "loading") {
+    return (
+      <PageSection>
+        <Inner>
+          <SectionHeader>
+            <SectionTitle>{PRODUCT_LIST_TEXT.TITLE}</SectionTitle>
+          </SectionHeader>
+
+          <p>{PRODUCT_LIST_TEXT.LOADING}</p>
+        </Inner>
+      </PageSection>
+    );
+  }
+
+  if (status === "failed") {
+    return (
+      <PageSection>
+        <Inner>
+          <SectionHeader>
+            <SectionTitle>{PRODUCT_LIST_TEXT.TITLE}</SectionTitle>
+          </SectionHeader>
+
+          <p>{PRODUCT_LIST_TEXT.ERROR}</p>
+        </Inner>
+      </PageSection>
+    );
+  }
 
   return (
     <PageSection>
@@ -23,19 +51,15 @@ export function ProductList() {
           <SectionTitle>{PRODUCT_LIST_TEXT.TITLE}</SectionTitle>
         </SectionHeader>
 
-        {status === "loading" && <p>{PRODUCT_LIST_TEXT.LOADING}</p>}
-        {status === "failed" && <p>{PRODUCT_LIST_TEXT.ERROR}</p>}
-
-        {status === "succeeded" &&
-          (isEmpty ? (
-            <EmptyState>{PRODUCT_LIST_TEXT.EMPTY}</EmptyState>
-          ) : (
-            <Grid>
-              {products.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </Grid>
-          ))}
+        {isEmpty ? (
+          <EmptyState>{PRODUCT_LIST_TEXT.EMPTY}</EmptyState>
+        ) : (
+          <Grid>
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </Grid>
+        )}
       </Inner>
     </PageSection>
   );

@@ -1,4 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
+
 import { StyledButton } from "./Button.styled";
 
 export type ButtonVariant = "primary" | "secondary" | "ghost";

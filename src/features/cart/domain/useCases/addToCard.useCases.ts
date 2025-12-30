@@ -1,5 +1,6 @@
-import type { CartItem } from "@/entities";
-import type { CartRepository } from "../types";
+import type { CartItem } from "@/entities/cart";
+
+import type { CartRepository } from "@/features/cart/domain";
 
 export async function addToCartUseCase(
   repository: CartRepository,

@@ -1,11 +1,11 @@
-import type { Product, ProductPreview } from "@/entities";
+import type { Product, ProductPreview } from "@/entities/products";
 
 export function toPreview(p: Product): ProductPreview {
   return {
     id: p.id,
     name: p.nameUa || p.nameEn || p.name,
-    nameEn: p.nameUa,
-    nameUa: p.nameEn,
+    nameEn: p.nameEn,
+    nameUa: p.nameUa,
     slug: p.slug,
     image:
       p.gallery.find((g) => g.type === "image" && g.isPrimary)?.url ||

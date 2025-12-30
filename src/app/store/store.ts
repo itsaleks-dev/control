@@ -1,6 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
+
 import { rootReducer } from "./rootReducer";
-import { reduxErrorMiddleware } from "@/shared/lib/logger/redux-error.middleware";
+import { reduxErrorMiddleware } from "@/shared/lib/logger";
 
 export const store = configureStore({
   reducer: rootReducer,

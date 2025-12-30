@@ -1,11 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-import type { ProductPreview } from "@/entities";
+import type { ProductPreview } from "@/entities/products";
 
 import type { ProductState } from "@/features/products/domain";
 import { toPreview } from "@/features/products/domain";
 
-import { PRODUCTS_API_MESSAGES } from "../api/products.messages";
+import { PRODUCTS_API_MESSAGES } from "@/features/products/config";
 
 import {
   fetchProducts,

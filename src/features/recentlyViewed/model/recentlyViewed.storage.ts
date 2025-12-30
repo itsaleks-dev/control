@@ -1,6 +1,6 @@
 import { getFromStorage, saveToStorage, removeFromStorage } from "@/shared/lib/storage";
 
-import type { RecentlyViewedItem } from "./recentlyViewed.types";
+import type { RecentlyViewedItem } from "@/features/recentlyViewed/domain";
 
 const STORAGE_KEY = "recentlyViewed";
 const MAX_ITEMS = 10;

@@ -1,3 +1,4 @@
-export * from "./search.slice";
-export * from "./search.selectors";
-export * from "./search.hooks";
+export { searchReducer } from "./search.slice";
+export { openSearch, closeSearch, setSearchQuery } from "./search.slice";
+
+export { selectIsSearchOpen, selectSearchQuery, selectSearchState } from "./search.selectors";

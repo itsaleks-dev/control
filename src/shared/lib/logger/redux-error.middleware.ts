@@ -1,4 +1,5 @@
 import type { Middleware } from "@reduxjs/toolkit";
+
 import { normalizeError } from "./error.normalize";
 import { logger } from "./logger";
 

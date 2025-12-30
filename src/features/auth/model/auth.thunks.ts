@@ -2,9 +2,8 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import { appServices } from "@/app/services/app.service";
 
-import type { LoginDTO } from "@/features/auth/application";
-import type { RegisterDTO } from "@/features/auth/application";
-import type { AuthSession } from "../domain/entities/authSession.entity";
+import type { LoginDTO, RegisterDTO } from "@/features/auth/application";
+import type { AuthSession } from "@/features/auth/domain";
 
 import { AUTH_MESSAGES } from "../config";
 

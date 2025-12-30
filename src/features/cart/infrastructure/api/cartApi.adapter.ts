@@ -1,6 +1,7 @@
 import type { CartItem, CartRepository } from "@/features/cart/domain";
-import { getUsersApi } from "@/shared/api";
-import { mockCartApi } from "@/shared/mocks/cart/cart.mock";
+
+import { getUsersApi } from "@/shared/fakeApi";
+import { mockCartApi } from "@/shared/mocks/cart";
 
 export class CartApiAdapter implements CartRepository {
   private async getUserId(): Promise<string> {

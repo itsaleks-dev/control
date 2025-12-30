@@ -1,29 +1,28 @@
-import type { Product } from "@/entities/products";
+import { productsDB } from "./products.db";
 import { mockProduct } from "./product.mock";
+
+import type { Product } from "@/entities/products";
 import type { CatalogCategorySlug } from "@/entities/category";
 
-const db: Record<string, Product> = {};
-
 function register(product: Product) {
-  db[product.id] = product;
+  productsDB[product.id] = product;
   return product;
 }
 
 export const mockProductsApi = {
   create(category: CatalogCategorySlug, overrides?: Partial<Product>) {
-    const p = mockProduct(category, overrides);
-    return register(p);
+    return register(mockProduct(category, overrides));
   },
 
   getById(id: string): Product | null {
-    return db[id] ?? null;
+    return productsDB[id] ?? null;
   },
 
   getAll(): Product[] {
-    return Object.values(db);
+    return Object.values(productsDB);
   },
 
   clear() {
-    Object.keys(db).forEach((k) => delete db[k]);
+    Object.keys(productsDB).forEach((k) => delete productsDB[k]);
   },
 };

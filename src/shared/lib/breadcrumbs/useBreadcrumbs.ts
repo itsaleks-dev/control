@@ -1,9 +1,11 @@
-import { useLocation, useParams } from "react-router-dom";
 import { useMemo } from "react";
+import { useLocation, useParams } from "react-router-dom";
 
 import { buildBreadcrumbs } from "./buildBreadcrumbs";
 import { buildBreadcrumbsSchema } from "./breadcrumbs.schema";
-import type { Product, Category } from "@/entities";
+
+import type { Category } from "@/entities/category";
+import type { Product } from "@/entities/products";
 
 type Params = {
   product?: Product;

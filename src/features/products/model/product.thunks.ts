@@ -1,12 +1,11 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import { productsApi } from "@/shared/api";
-import { DEFAULT_USERS } from "@/shared/api/fakeApi/Users";
+import { productsApi, DEFAULT_USERS } from "@/shared/fakeApi";
 
-import type { Product, ProductPreview } from "@/entities";
-import type { PaginationQuery, PaginatedResponse } from "@/shared";
+import type { Product, ProductPreview } from "@/entities/products";
+import type { PaginationQuery, PaginatedResponse } from "@/shared/ui/Pagination";
 
-import { PRODUCTS_API_MESSAGES } from "../api/products.messages";
+import { PRODUCTS_API_MESSAGES } from "@/features/products/config";
 
 const ADMIN = DEFAULT_USERS.find((u) => u.id === "admin")!;
 

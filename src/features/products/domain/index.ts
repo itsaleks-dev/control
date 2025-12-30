@@ -1,2 +1,3 @@
-export * from "./product.types";
-export * from "./product.mapper";
+export { toPreview } from "./product.mapper";
+
+export type { ProductStatus, ProductPaginationMeta, ProductState } from "./product.types";

@@ -2,8 +2,8 @@ import { useCallback } from "react";
 
 import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
 
-import { selectIsAuthenticated, selectWishlist } from "@/features/auth";
-import { toggleWishlist } from "@/features/auth";
+import { selectIsAuthenticated, selectWishlist } from "@/features/auth/model";
+import { toggleWishlist } from "@/features/auth/model";
 import { openLogin } from "@/features/auth/model";
 
 export function useWishlist() {

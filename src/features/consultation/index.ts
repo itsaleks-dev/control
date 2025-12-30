@@ -1,3 +1,9 @@
-export * from "./model";
-export { ConsultationModal } from "./ui/ConsultationModal";
-export { ConsultationSuccess } from "./ui/ConsultationSuccess";
+export { selectConsultationModal } from "./model";
+export {
+  consultationUIReducer,
+  openConsultation,
+  closeConsultation,
+  showConsultationSuccess,
+} from "./model";
+
+export { ConsultationModal, ConsultationSuccess } from "./ui";

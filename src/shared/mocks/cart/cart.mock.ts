@@ -1,4 +1,4 @@
-import type { CartItem } from "@/entities";
+import type { CartItem } from "@/entities/cart";
 
 import { cartDB } from "./cartDB";
 import { mergeCarts } from "./cart.helpers";

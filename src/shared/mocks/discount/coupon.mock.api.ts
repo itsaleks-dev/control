@@ -1,5 +1,6 @@
 import { mockCoupons } from "./coupons.mock";
-import type { Coupon } from "@/entities/discount/discount.types";
+
+import type { Coupon } from "@/entities/discount";
 
 export const mockCouponApi = {
   validate(code: string): Coupon | null {

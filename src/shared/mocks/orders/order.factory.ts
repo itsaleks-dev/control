@@ -1,10 +1,11 @@
-import type { CartItem } from "@/entities";
+import type { CartItem } from "@/entities/cart";
 import type { Order, OrderItem, DeliveryInfo } from "@/entities/order";
 import { ORDER_STATUS, DELIVERY_METHOD } from "@/entities/order";
 
-import { mockProductsApi } from "@/shared/mocks/products/product.mock.api";
-import { mockCouponApi } from "@/shared/mocks/discount/coupon.mock.api";
-import { calculateOrderPrice } from "@/features/pricing/pricing.engine";
+import { mockProductsApi } from "@/shared/mocks/products";
+import { mockCouponApi } from "@/shared/mocks/discount";
+
+import { calculateOrderPrice } from "@/features/checkout/domain";
 
 let orderCounter = 1001;
 

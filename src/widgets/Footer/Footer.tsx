@@ -1,6 +1,8 @@
-import * as S from "./Footer.styled";
-import { PageContainer } from "@/shared";
+import { PageContainer } from "@/shared/layout/ PageContainer";
+
 import { FOOTER_TEXT as T } from "./Footer.text";
+
+import * as S from "./Footer.styled";
 
 export function Footer() {
   return (

@@ -1,9 +1,10 @@
-// shared/mocks/orders/mockOrdersApi.ts
-import type { CartItem } from "@/entities";
 import { ordersDB } from "./ordersDB";
 import { createOrder } from "./order.factory";
-import { mockCartApi } from "@/shared/mocks/cart/cart.mock";
 import { orderItemToCartItem } from "./orderToCart";
+
+import { mockCartApi } from "@/shared/mocks/cart";
+
+import type { CartItem } from "@/entities/cart";
 
 const delay = (ms = 500) => new Promise((r) => setTimeout(r, ms));
 

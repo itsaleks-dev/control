@@ -1,4 +1,4 @@
-import type { Coupon } from "@/entities/discount/discount.types";
+import type { Coupon } from "@/entities/discount";
 
 export const mockCoupons: Coupon[] = [
   { code: "WELCOME10", type: "percent", value: 10 },

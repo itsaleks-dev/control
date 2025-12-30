@@ -1,4 +1,5 @@
 import { createSelector } from "@reduxjs/toolkit";
+
 import type { RootState } from "@/app/store";
 
 import { selectProductPreviews } from "@/features/products";

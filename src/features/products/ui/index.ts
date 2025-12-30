@@ -1,5 +1,2 @@
-export * from "./ProductCard";
-export * from "./ProductList";
-export * from "./BestSellersSection";
-export * from "./NewArrivalsSection";
-export * from "./VolumePicker";
+export { ProductCard } from "./ProductCard";
+export { ProductList } from "./ProductList";

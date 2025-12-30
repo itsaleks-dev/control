@@ -1,5 +1,6 @@
-import { RatingWrapper, Stars, RatingValue, RatingCount } from "./RatingStars.styled";
 import type { RatingStarsProps } from "./RatingStars.types";
+
+import { RatingWrapper, Stars, RatingValue, RatingCount } from "./RatingStars.styled";
 
 export function RatingStars({
   rating = 0,

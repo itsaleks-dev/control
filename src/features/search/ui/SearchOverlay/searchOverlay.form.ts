@@ -1,4 +1,5 @@
 import { FormSchema } from "@/shared/ui/Form";
+
 import { SEARCH_FORM_MESSAGES as M } from "@/features/search/config";
 
 export const advancedSearchForm: FormSchema = {

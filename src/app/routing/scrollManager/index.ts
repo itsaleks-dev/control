@@ -1,1 +1,1 @@
-export { ScrollManager } from "./";
+export { ScrollManager } from "./ScrollManager";

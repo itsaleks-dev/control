@@ -1,1 +1,6 @@
-export * from "./model";
+export {
+  categoryReducer,
+  fetchCategories,
+  selectCategories,
+  selectCategoriesStatus,
+} from "./model";

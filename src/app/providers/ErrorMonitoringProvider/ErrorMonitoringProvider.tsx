@@ -1,7 +1,9 @@
 import { ReactNode, useEffect } from "react";
+
+import { useAnalytics } from "@/app/providers/AnalyticsProvider";
+
 import { logger } from "@/shared/lib/logger/logger";
 import { showToast } from "@/features/toast";
-import { useAnalytics } from "../AnalyticsProvider/AnalyticsContext";
 
 export function ErrorMonitoringProvider({ children }: { children: ReactNode }) {
   const analytics = useAnalytics();

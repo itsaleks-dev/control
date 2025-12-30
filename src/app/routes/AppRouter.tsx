@@ -1,9 +1,12 @@
 import { useRoutes } from "react-router-dom";
-import { AppLayout } from "@/app/layouts/AppLayout/AppLayout";
+
 import { publicRoutes } from "./routes.public";
 import { privateRoutes } from "./routes.private";
 import { adminRoutes } from "./routes.admin";
-import { UserGuardLayout, AdminGuardLayout } from "../routing/GuardLayouts/GuardLayouts";
+
+import { AppLayout } from "@/app/layouts/AppLayout";
+import { AdminRoute } from "@/app/routing/guards";
+import { PrivateRoute } from "@/app/routing/guards/";
 
 export function AppRouter() {
   return useRoutes([
@@ -12,15 +15,8 @@ export function AppRouter() {
       children: [
         ...publicRoutes,
 
-        {
-          element: <UserGuardLayout />,
-          children: privateRoutes,
-        },
-
-        {
-          element: <AdminGuardLayout />,
-          children: adminRoutes,
-        },
+        { element: <PrivateRoute />, children: privateRoutes },
+        { element: <AdminRoute />, children: adminRoutes },
       ],
     },
   ]);

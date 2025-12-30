@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import type { ProductPreview } from "@/entities/products";
-import { EditorialProductCard } from "@/features/products/ui/EditorialProductCard";
+import { EditorialProductCard } from "@/widgets/EditorialProductCard";
 import * as S from "./EditorialRail.styled";
 import { EDITORIAL_RAIL_TEXT as T } from "./EditorialRail.text";
 

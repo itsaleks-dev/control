@@ -1,6 +1,7 @@
 import { BrowserRouter } from "react-router-dom";
 import { Suspense } from "react";
-import { AppLoader } from "@/shared";
+
+import { AppLoader } from "@/shared/ui/AppLoader";
 
 export function RouterProvider({ children }: { children: React.ReactNode }) {
   return (

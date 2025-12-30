@@ -1,1 +1,1 @@
-export * from "./ConsultationSuccess";
+export { ConsultationSuccess } from "./ConsultationSuccess";

@@ -1,1 +1,2 @@
-export * from "./repositories";
+export { ApiSearchRepository } from "./apiSearchRepository.adapter";
+export { LocalSearchRepository } from "./localSearchRepository.adapter";

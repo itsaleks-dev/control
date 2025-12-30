@@ -2,15 +2,16 @@ import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 
 import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
-import {
-  closeConsultation,
-  showConsultationSuccess,
-} from "@/features/consultation/model/consultationUI.slice";
+
+import { closeConsultation, showConsultationSuccess } from "@/features/consultation/model";
 import { selectConsultationModal } from "@/features/consultation/model";
-import { isValidContact, nameRegex } from "@/features/consultation/model";
 import { useToast } from "@/features/toast";
 
+import { nameRegex } from "@/shared/lib/validation";
+import { isValidContact } from "@/shared/lib/validation/validators";
+
 import { CONSULTATION_TEXT } from "./ConsultationModal.text";
+
 import * as S from "./ConsultationModal.styled";
 
 type FormValues = {

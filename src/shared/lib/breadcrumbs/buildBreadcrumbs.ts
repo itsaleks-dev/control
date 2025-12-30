@@ -1,5 +1,8 @@
 import type { Breadcrumb } from "./breadcrumbs.types";
-import type { Product, Category } from "@/entities";
+
+import type { Category } from "@/entities/category";
+import type { Product } from "@/entities/products";
+
 import { NAV_PAGES } from "@/shared/config/navigation";
 
 type Params = {

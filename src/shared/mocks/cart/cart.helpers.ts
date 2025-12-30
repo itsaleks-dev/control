@@ -1,4 +1,4 @@
-import type { CartItem } from "@/entities";
+import type { CartItem } from "@/entities/cart";
 
 export function mergeCarts(a: CartItem[], b: CartItem[]): CartItem[] {
   const map = new Map<string, CartItem>();

@@ -1,5 +1,6 @@
-import { QuantityWrapper, QtyControlButton, QtyValue } from "./QuantityControl.styled";
 import type { QuantityControlProps } from "./QuantityControl.types";
+
+import { QuantityWrapper, QtyControlButton, QtyValue } from "./QuantityControl.styled";
 
 export function QuantityControl({
   qty,

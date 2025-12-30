@@ -1,13 +1,14 @@
 import { Link } from "react-router-dom";
 
-import { ROUTES, formatPrice, RatingStars, QuantityControl } from "@/shared";
+import { formatPrice, RatingStars, QuantityControl } from "@/shared";
+import { ROUTES } from "@/app";
 
 import { useProductCard } from "./hooks";
 import { PRODUCT_CARD_TEXT } from "./ProductCard.text";
 
 import type { ProductPreview } from "@/entities";
 
-import { VolumeSelectorList } from "./components";
+import { VolumeSelectorList } from "./VolumeSelectorList/VolumeSelectorList";
 import { useWishlist } from "@/features/wishlist/useWishlist";
 import { useAnalytics } from "@/app/providers/AnalyticsProvider/AnalyticsContext";
 

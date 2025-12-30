@@ -6,31 +6,23 @@ interface AuthUIState {
   modal: AuthModalMode;
 }
 
-const initialState: AuthUIState = {
-  modal: null,
-};
+const initialState: AuthUIState = { modal: null };
 
-const authUISlice = createSlice({
+const slice = createSlice({
   name: "authUI",
   initialState,
   reducers: {
-    openAuthModal(state, action: { payload: AuthModalMode }) {
-      state.modal = action.payload;
+    openLogin: (s) => {
+      s.modal = "login";
     },
-
-    openLogin(state) {
-      state.modal = "login";
+    openRegister: (s) => {
+      s.modal = "register";
     },
-
-    openRegister(state) {
-      state.modal = "register";
-    },
-
-    closeAuthModal(state) {
-      state.modal = null;
+    closeAuthModal: (s) => {
+      s.modal = null;
     },
   },
 });
 
-export const { openAuthModal, openLogin, openRegister, closeAuthModal } = authUISlice.actions;
-export const authUIReducer = authUISlice.reducer;
+export const { openLogin, openRegister, closeAuthModal } = slice.actions;
+export const authUIReducer = slice.reducer;

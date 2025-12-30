@@ -1,10 +1,11 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
+import { restoreSession, login, register, logout } from "./auth.thunks";
+
 import type { User } from "@/entities/user";
 
-import type { AuthSession } from "@/features/auth/domain/entities/authSession.entity";
+import type { AuthSession } from "@/features/auth/domain/entities";
 import { AUTH_STORAGE_KEY } from "@/features/auth/config";
-import { restoreSession, login, register, logout } from "./auth.thunks";
 import { AUTH_MESSAGES } from "@/features/auth/config";
 
 export type AuthStatus = "idle" | "loading" | "succeeded" | "failed";

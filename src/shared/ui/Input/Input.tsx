@@ -1,4 +1,5 @@
 import type { InputHTMLAttributes } from "react";
+
 import { Wrapper, Label, StyledInput, ErrorText } from "./Input.styled";
 
 type Props = InputHTMLAttributes<HTMLInputElement> & {

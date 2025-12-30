@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { productsApi } from "@/shared/api/fakeApi";
+import { productsApi } from "@/shared/fakeApi";
 import type { Product } from "@/entities/products";
 
 import { AppLoader } from "@/shared/ui/AppLoader";

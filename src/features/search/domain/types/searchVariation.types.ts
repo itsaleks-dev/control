@@ -1,4 +1,4 @@
-import type { ProductVolumeOption } from "@/entities";
+import type { ProductVolumeOption } from "@/entities/products";
 
 export interface SearchVariationResult {
   id: string;

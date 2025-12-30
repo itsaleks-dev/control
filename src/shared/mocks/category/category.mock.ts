@@ -1,4 +1,4 @@
-import type { Category } from "@/entities";
+import type { Category } from "@/entities/category";
 
 let idCounter = 1;
 

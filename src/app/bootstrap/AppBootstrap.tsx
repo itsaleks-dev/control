@@ -1,7 +1,11 @@
 import { useEffect } from "react";
+
 import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
-import { initializeApp } from "@/features/app";
+
+import { initializeApp } from "./initializeApp";
+
 import { selectSessionLoaded } from "@/features/auth/model";
+
 import { AppLoader } from "@/shared";
 
 interface Props {

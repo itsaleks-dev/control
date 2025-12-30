@@ -1,6 +1,7 @@
-export * from "./config";
-export * from "./domain";
-export * from "./infrastructure";
-export * from "./lib";
-export * from "./model";
-export * from "./ui";
+export { searchReducer, openSearch, closeSearch, setSearchQuery } from "./model/search.slice";
+
+export { selectIsSearchOpen, selectSearchQuery, selectSearchState } from "./model/search.selectors";
+
+export { SearchOverlay, useSearchOverlay, advancedSearchForm } from "./ui";
+
+export type { SearchResult } from "./domain";

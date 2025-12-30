@@ -1,4 +1,5 @@
-import type { CartItem } from "@/entities";
+import type { CartItem } from "@/entities/cart";
+
 import { loadCartFromLS, saveCartToLS } from "./cartLocalStorage.helpers";
 
 export class CartLocalStorageAdapter {

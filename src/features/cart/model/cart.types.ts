@@ -1,5 +1,5 @@
-import type { CartItem } from "@/entities";
-import { ProductPreview, ProductVolumeOption } from "@/entities";
+import type { CartItem } from "@/entities/cart";
+import { ProductPreview, ProductVolumeOption } from "@/entities/products";
 
 export type CartItemDetailed = {
   item: CartItem;

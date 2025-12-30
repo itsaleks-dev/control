@@ -22,9 +22,6 @@ export const SectionTitle = styled.h1`
   text-transform: uppercase;
 `;
 
-/**
- * ⚡ Фиксированная сетка → меньше перерасчётов при resize
- */
 export const Grid = styled.div`
   display: grid;
   gap: 28px;

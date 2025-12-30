@@ -1,4 +1,4 @@
-import type { CartItem } from "@/entities";
+import type { CartItem } from "@/entities/cart";
 
 export type CartDB = Record<string, CartItem[]>;
 

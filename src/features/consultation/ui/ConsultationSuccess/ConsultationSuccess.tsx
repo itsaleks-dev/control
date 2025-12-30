@@ -1,7 +1,9 @@
 import { useAppDispatch } from "@/app/store/hooks";
+
 import { closeConsultation } from "@/features/consultation/model";
 
 import { CONSULTATION_SUCCESS_TEXT } from "./ConsultationSuccess.text";
+
 import * as S from "./ConsultationSuccess.styled";
 
 export function ConsultationSuccess() {

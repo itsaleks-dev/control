@@ -1,7 +1,8 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import type { CartItem } from "@/entities";
-import { appServices } from "@/app/services/app.service";
+import type { CartItem } from "@/entities/cart";
+
+import { appServices } from "@/app/services";
 
 export const fetchCart = createAsyncThunk<CartItem[]>("cart/fetchCart", () =>
   appServices.cart.fetchCart(),

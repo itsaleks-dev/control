@@ -1,2 +1,8 @@
-export * from "./model";
-export * from "./review";
+export type { RecentlyViewedItem } from "./domain";
+
+export {
+  addRecentlyViewed,
+  getRecentlyViewed,
+  getRecentlyViewedSlugs,
+  clearRecentlyViewed,
+} from "./model";

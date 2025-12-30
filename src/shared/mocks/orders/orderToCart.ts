@@ -1,7 +1,8 @@
-// shared/mocks/orders/orderToCart.ts
 import type { OrderItem } from "@/entities/order";
-import type { CartItem } from "@/entities";
-import { mockProductsApi } from "@/shared/mocks/products/product.mock.api";
+import type { CartItem } from "@/entities/cart";
+
+import { mockProductsApi } from "@/shared/mocks/products";
+
 export function orderItemToCartItem(item: OrderItem): CartItem {
   const product = mockProductsApi.getById(item.productId);
   const volume = product?.volumes?.[0];

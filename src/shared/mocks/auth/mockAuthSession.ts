@@ -1,9 +1,11 @@
+import { mockUsers } from "./mockUsers";
+import { MOCK_AUTH_MESSAGES } from "./mockAuth.messages";
+import { mockCartApi } from "@/shared/mocks/cart/cart.mock";
+
 import type { AuthSession } from "@/features/auth/domain";
+
 import type { User } from "@/entities/user";
 import { USER_ROLES } from "@/entities/user";
-import { mockUsers } from "./mockUsers";
-import { mockCartApi } from "@/shared/mocks/cart/cart.mock";
-import { MOCK_AUTH_MESSAGES } from "./mockAuth.messages";
 
 const STORAGE = "mock-auth-sessions";
 

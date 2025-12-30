@@ -1,1 +1,1 @@
-export * from "./wait";
+export { wait, sleep, waitRandom, waitAbortable } from "./wait";

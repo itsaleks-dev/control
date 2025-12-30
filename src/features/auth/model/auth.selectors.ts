@@ -1,6 +1,8 @@
 import { createSelector } from "@reduxjs/toolkit";
-import { USER_ROLES } from "@/entities/user";
+
 import type { RootState } from "@/app/store";
+
+import { USER_ROLES } from "@/entities/user";
 
 export const selectAuthState = (state: RootState) => state.auth;
 

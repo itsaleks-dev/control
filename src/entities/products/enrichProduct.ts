@@ -1,4 +1,5 @@
 import type { Product } from "./products.types";
+
 import { CONDITION_KEYWORDS, NEEDS_KEYWORDS } from "./keywords";
 
 const normalizationCache = new Map<string, string>();

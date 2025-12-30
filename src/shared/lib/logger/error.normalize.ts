@@ -1,5 +1,6 @@
-import { HttpBaseError } from "@/shared/api/http";
 import type { AppError } from "./error.types";
+
+import { HttpBaseError } from "@/shared/lib/http";
 
 export function normalizeError(e: unknown): AppError {
   if (e instanceof HttpBaseError) {
