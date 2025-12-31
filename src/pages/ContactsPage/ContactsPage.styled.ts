@@ -55,7 +55,7 @@ export const CardsGrid = styled.div`
 export const Card = styled.div`
   padding: 56px 64px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(14px);
   box-shadow:
     0 40px 120px rgba(0, 0, 0, 0.08),

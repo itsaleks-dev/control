@@ -77,7 +77,7 @@ export const Overlay = styled.div`
   position: absolute;
   inset: 0;
 
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.12) 0%, rgba(0, 0, 0, 0.25) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.25) 100%);
   animation: ${overlayIn} 0.9s ${easeOut} both;
 
   @media (prefers-reduced-motion: reduce) {
@@ -164,7 +164,7 @@ export const Arrows = styled.div`
     border-radius: 999px;
 
     border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.15);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
 

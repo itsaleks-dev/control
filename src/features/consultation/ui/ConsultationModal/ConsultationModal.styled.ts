@@ -42,7 +42,7 @@ export const ModalBox = styled.div`
 
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(0, 0, 0, 0.06) inset;
+    0 0 0 1px rgba(0, 0, 0, 0.05) inset;
 
   animation: ${scaleUp} 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 `;
@@ -113,7 +113,7 @@ const baseInput = `
   &:focus {
     outline: none;
     border-color: ${({ theme }: any) => theme.colors.border.input};
-    box-shadow: 0 0 0 3px rgba(0,0,0,0.04);
+    box-shadow: 0 0 0 3px rgba(0,0,0,0.05);
   }
 `;
 

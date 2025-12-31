@@ -2,7 +2,7 @@ import { useAppSelector } from "@/app";
 
 import { ProductCard } from "@/features/products/ui";
 
-import { selectBestSellers } from "@/widgets/BestsellersSection";
+import { selectBestSellers } from "@/features/bestsellersSection";
 
 import { BEST_SELLERS_TEXT } from "./BestSellersSection.text";
 

@@ -63,7 +63,6 @@ export const Actions = styled.div`
   }
 `;
 
-// если ты используешь LogoImg в LogoLink — оставляем:
 export const LogoImg = styled.img<{ $size: "sm" | "md" }>`
   display: block;
   content: url(${({ theme }) => theme.assets.logo});

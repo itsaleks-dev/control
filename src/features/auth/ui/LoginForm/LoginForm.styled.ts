@@ -9,7 +9,7 @@ export const Button = styled.button`
 export const Divider = styled.div`
   margin: 16px 0;
   gap: 12px;
-  font-size: 16зч;
+  font-size: 16px;
   line-height: 1;
   text-align: center;
   color: ${({ theme }) => theme.colors.text.placeholder};

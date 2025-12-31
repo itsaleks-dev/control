@@ -34,7 +34,7 @@ export const Card = styled.article`
   cursor: pointer;
   border-radius: 8px;
 
-  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.5);
 
   opacity: 0;
   animation: ${cardIn} 1s ${ease} both;
@@ -81,7 +81,7 @@ export const Label = styled.div`
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.6));
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5));
   box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);

@@ -36,12 +36,12 @@ export const Block = styled.div`
   padding: 60px;
   border-radius: 16px;
 
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 
   box-shadow:
-    0 40px 120px rgba(0, 0, 0, 0.07),
+    0 40px 120px rgba(0, 0, 0, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
 
   transition: 0.7s cubic-bezier(0.16, 1, 0.3, 1);
@@ -49,7 +49,7 @@ export const Block = styled.div`
   &:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 60px 160px rgba(0, 0, 0, 0.12),
+      0 60px 160px rgba(0, 0, 0, 0.15),
       inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 `;

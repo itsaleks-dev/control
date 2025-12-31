@@ -2,7 +2,7 @@ import { useAppSelector } from "@/app/store/hooks";
 
 import { ProductCard } from "@/features/products/ui";
 
-import { selectNewArrivals } from "@/widgets/NewArrivalsSection/model";
+import { selectNewArrivals } from "@/features/newArrivalsSection/model";
 
 import { NEW_ARRIVALS_TEXT } from "./NewArrivalsSection.text";
 

@@ -111,9 +111,9 @@ export const FeatureCard = styled.div`
   padding: 40px;
   border-radius: 26px;
 
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(18px);
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.05);
 
   font-size: 14px;
   letter-spacing: 0.12em;
@@ -176,9 +176,9 @@ export const BrandLogo = styled.div`
   height: 160px;
   border-radius: 24px;
 
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(14px);
-  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.05);
 
   display: flex;
   align-items: center;

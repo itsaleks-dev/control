@@ -80,7 +80,7 @@ export const Form = styled.form`
   gap: 22px;
   box-shadow:
     0 30px 90px rgba(0, 0, 0, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 `;
 
 export const Note = styled.div`
@@ -93,8 +93,8 @@ export const Note = styled.div`
 `;
 
 export const Input = styled.input`
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.15);
   padding: 16px 18px;
   border-radius: 12px;
   color: #242424;
@@ -107,8 +107,8 @@ export const Input = styled.input`
 export const Textarea = styled.textarea`
   resize: none;
   height: 120px;
-  background: rgba(0, 0, 0, 0.04);
-  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(0, 0, 0, 0.15);
   padding: 16px 18px;
   border-radius: 12px;
   color: #242424;
@@ -122,7 +122,7 @@ export const Button = styled.button`
   height: 56px;
   margin-top: 12px;
   border-radius: 12px;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(0, 0, 0, 0.5);
   color: #fff;
   letter-spacing: 0.32em;
   font-weight: 600;

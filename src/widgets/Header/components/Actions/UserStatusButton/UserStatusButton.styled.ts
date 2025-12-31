@@ -63,7 +63,6 @@ export const IconButton = styled.button`
     filter: ${({ theme }) => (theme.mode === "dark" ? "invert(1) brightness(1.2)" : "none")};
   }
 
-  /* Показываем иконку на tablet и меньше */
   @media (max-width: ${({ theme }) => theme.breakpoints.laptop}) {
     display: flex;
   }

@@ -15,13 +15,13 @@ export const Option = styled.button<{ $active: boolean }>`
   font-size: 14px;
   font-weight: 500;
 
-  background: ${({ $active }) => ($active ? "#000" : "rgba(0,0,0,0.06)")};
+  background: ${({ $active }) => ($active ? "#000" : "rgba(0, 0, 0, 0.05)")};
   color: ${({ $active }) => ($active ? "#fff" : "#555")};
 
   border: none;
   transition: 0.2s ease;
 
   &:hover {
-    background: ${({ $active }) => ($active ? "#111" : "rgba(0,0,0,0.12)")};
+    background: ${({ $active }) => ($active ? "#111" : "rgba(0, 0, 0, 0.15)")};
   }
 `;

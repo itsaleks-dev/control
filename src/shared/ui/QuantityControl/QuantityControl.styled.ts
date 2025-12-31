@@ -7,7 +7,7 @@ export const QuantityWrapper = styled.div`
   gap: 4px;
   padding: 6px 8px;
   border-radius: 10px;
-  background: rgba(0, 0, 0, 0.04);
+  background: rgba(0, 0, 0, 0.05);
   @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
     gap: 6px;
   }
@@ -30,7 +30,7 @@ export const QtyControlButton = styled.button`
 
   &:hover:not(:disabled) {
     transform: translateY(-1px);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   }
 
   &:disabled {

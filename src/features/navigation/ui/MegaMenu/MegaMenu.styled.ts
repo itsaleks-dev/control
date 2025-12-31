@@ -12,8 +12,8 @@ export const MegaMenuWrapper = styled.div<{ $isOpen: boolean }>`
   width: min(980px, calc(100vw - 40px));
   padding: 18px;
 
-  background: rgba(255, 255, 255, 0.96);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.05);
   border-radius: 18px;
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
   backdrop-filter: blur(14px);

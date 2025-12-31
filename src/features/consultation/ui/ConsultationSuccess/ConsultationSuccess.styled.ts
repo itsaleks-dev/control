@@ -18,7 +18,7 @@ export const Wrapper = styled.div`
 
   box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.15),
-    0 0 0 1px rgba(0, 0, 0, 0.06) inset;
+    0 0 0 1px rgba(0, 0, 0, 0.05) inset;
 `;
 
 export const Title = styled.h2`
