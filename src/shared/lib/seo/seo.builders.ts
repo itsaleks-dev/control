@@ -1,4 +1,5 @@
 import type { Product } from "@/entities/products";
+
 import type { SeoMeta } from "./seo.types";
 
 export const buildHomeSeo = (): SeoMeta => ({
