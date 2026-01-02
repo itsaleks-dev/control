@@ -57,8 +57,6 @@ export const Actions = styled.div`
     img {
       ${({ theme }) => theme.mixins.iconsSize};
       display: block;
-
-      filter: ${({ theme }) => (theme.mode === "dark" ? "invert(1) brightness(1.2)" : "none")};
     }
   }
 `;

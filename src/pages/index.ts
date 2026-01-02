@@ -15,3 +15,4 @@ export { ProductPage } from "./ProductPage";
 export { PublicOfferPage } from "./PublicOfferPage";
 export { ReturnExchangePage } from "./ReturnExchangePage";
 export { StaticPage } from "./StaticPage";
+export { SearchPage } from "./SearchPage";

@@ -1,30 +1,56 @@
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
+
+const slideIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translate(-50%, 18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+`;
+
+const slideOut = keyframes`
+  from {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, 18px) scale(0.96);
+  }
+`;
 
 export const CartOverlay = styled.div``;
 
-export const CartPanel = styled.div`
+export const CartPanel = styled.div<{ $closing?: boolean }>`
   position: fixed;
   top: 120px;
   left: 50%;
   transform: translateX(-50%);
+  width: min(960px, calc(100vw - 40px));
+  max-height: calc(100dvh - 160px);
+  z-index: 1900;
+
   display: flex;
   flex-direction: column;
-  width: min(960px, calc(100vw - 40px));
-  max-height: calc(100vh - 96px);
-  z-index: 1900;
   padding: 30px 20px 16px;
   border-radius: 16px;
 
-  animation: slide-in-center 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 30px 120px rgba(0, 0, 0, 0.35);
+
+  animation: ${({ $closing }) => ($closing ? slideOut : slideIn)} 0.28s
+    cubic-bezier(0.16, 1, 0.3, 1);
 
   @media (max-width: 720px) {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 92%;
-    max-height: calc(100dvh - 80px);
-    padding: 20px 16px;
-    border-radius: 16px;
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 160px);
   }
 `;
 

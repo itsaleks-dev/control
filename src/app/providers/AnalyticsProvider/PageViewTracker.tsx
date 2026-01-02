@@ -1,15 +1,16 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import { useAnalytics } from "./AnalyticsContext";
+
 import { firePageViewOnce } from "@/shared/lib/analytics/pageViewGuard";
+import { useAnalyticsApi } from "@/shared/lib/analytics/useAnalyticsApi";
 
 export function PageViewTracker() {
   const { pathname } = useLocation();
-  const analytics = useAnalytics();
+  const analytics = useAnalyticsApi();
 
   useEffect(() => {
     firePageViewOnce(pathname, () => {
-      analytics.track({ type: "page_view", path: pathname });
+      analytics.pageView(pathname);
     });
   }, [pathname]);
 

@@ -1,6 +1,6 @@
 import { useAppDispatch } from "@/app/store/hooks";
 
-import { openMegaMenu } from "@/features/navigation/model";
+import { openMegaMenu, closeMegaMenu } from "@/features/navigation/model";
 
 import { NAVIGATION_TEXT as T } from "./Navigation.text";
 
@@ -17,7 +17,7 @@ export function HeaderNav() {
 
       <S.NavItem onMouseEnter={() => dispatch(openMegaMenu("condition"))}>{T.HAIR_TYPE}</S.NavItem>
 
-      <S.NavItem as="a" href="/page/about">
+      <S.NavItem as="a" href="/page/about" onMouseEnter={() => dispatch(closeMegaMenu())}>
         {T.ABOUT}
       </S.NavItem>
     </S.Nav>

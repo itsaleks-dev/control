@@ -8,8 +8,8 @@ import type { Category } from "@/entities/category";
 import type { Product } from "@/entities/products";
 
 type Params = {
-  product?: Product;
-  category?: Category;
+  product?: Product | undefined;
+  category?: Category | undefined;
 };
 
 export function useBreadcrumbs({ product, category }: Params = {}) {

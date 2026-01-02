@@ -7,9 +7,8 @@ export const Button = styled.button`
   padding: 0;
 
   img {
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     display: block;
-    filter: ${({ theme }) => (theme.mode === "dark" ? "invert(1) brightness(1.2)" : "none")};
   }
 `;

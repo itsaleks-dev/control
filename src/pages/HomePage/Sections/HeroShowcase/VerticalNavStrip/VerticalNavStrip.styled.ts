@@ -13,31 +13,22 @@ const navIn = keyframes`
 `;
 
 export const Root = styled.div`
-  background: #fff;
-  color: #000;
-
+  position: relative;
   display: grid;
   grid-template-rows: 1fr auto 1fr;
   align-items: center;
   justify-items: center;
-
-  position: relative;
   overflow: hidden;
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    display: flex;
-    flex-direction: column;
-  }
+  background: #fff;
+  color: #242424;
 `;
 
 export const Nav = styled.div`
   position: relative;
-
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 12px 0;
-
+  padding: 10px 0;
+  gap: 12px;
   opacity: 0;
   animation: ${navIn} 0.9s ${easeOut} both;
   animation-delay: 0.35s;
@@ -46,22 +37,16 @@ export const Nav = styled.div`
     opacity: 1;
     animation: none;
   }
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.tablet}) {
-    flex-direction: row;
-    padding: 18px;
-  }
 `;
 
 export const NavButton = styled.button`
   background: none;
   border: none;
-
-  color: rgba(0, 0, 0, 0.75);
-  font-size: 11px;
+  padding: 5px 0;
+  font-size: 12px;
   letter-spacing: 0.4em;
+  color: rgba(0, 0, 0, 0.75);
   cursor: pointer;
-  padding: 6px 0;
 
   transition:
     color 0.25s ${easeOut},
@@ -77,25 +62,10 @@ export const NavButton = styled.button`
   }
 `;
 
-export const Indicator = styled.div`
-  position: absolute;
-  left: -18px;
-  top: 0;
-
-  width: 2px;
-  background: #fff;
-  border-radius: 2px;
-
-  transition:
-    transform 0.6s ${easeOut},
-    height 0.6s ${easeOut};
-`;
-
 export const Line = styled.div`
   width: 1px;
   height: 100%;
   background: rgba(0, 0, 0, 0.35);
-
   transform-origin: top;
   animation: ${lineGrow} 1.1s ${easeOut} both;
 

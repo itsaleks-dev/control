@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { Outlet } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import { useAppDispatch, useAppSelector } from "@/app/store/hooks";
 
@@ -9,9 +10,10 @@ import { CartModal } from "@/features/cart/ui/CartModal/CartModal";
 import { AuthModal } from "@/features/auth/ui/AuthModal/AuthModal";
 import { BurgerMenu } from "@/features/burger/ui/BurgerMenu";
 
-import { JsonLd } from "@/shared/lib/seo/JsonLd";
+import { JsonLd } from "@/shared/lib/seo";
 import { PageContainer } from "@/shared/layout";
 import { useBreadcrumbs } from "@/shared/lib/breadcrumbs";
+import { analyticsApi } from "@/shared/lib/analytics/analytics.api";
 
 import { Header, Breadcrumbs, Footer } from "@/widgets";
 
@@ -21,6 +23,12 @@ export function AppLayout() {
   const { breadcrumbs, schema } = useBreadcrumbs();
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectCategoriesStatus);
+  const location = useLocation();
+
+  useEffect(() => {
+    const path = location.pathname + location.search;
+    analyticsApi.pageView(path);
+  }, [location]);
 
   useEffect(() => {
     if (status === "idle") dispatch(fetchCategories());

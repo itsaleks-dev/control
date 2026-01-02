@@ -16,11 +16,6 @@ export function BigHero() {
           </S.Typography>
 
           <S.Slogan>{BIG_HERO_CONTENT.slogan}</S.Slogan>
-
-          <S.Arrows>
-            <button>‹</button>
-            <button>›</button>
-          </S.Arrows>
         </S.Card>
       </S.Grid>
     </S.Root>

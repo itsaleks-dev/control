@@ -1,90 +1,82 @@
 import styled, { keyframes } from "styled-components";
 
-const fadeIn = keyframes`
-  from { opacity: 0; }
-  to   { opacity: 1; }
+const fadeIn = keyframes`from{opacity:0}to{opacity:1}`;
+const fadeOut = keyframes`from{opacity:1}to{opacity:0}`;
+
+const slideIn = keyframes`
+from{opacity:0;transform:translate(-50%,12px) scale(.98)}
+to{opacity:1;transform:translate(-50%,0) scale(1)}
 `;
 
-const fadeOut = keyframes`
-  from { opacity: 1; }
-  to   { opacity: 0; }
-`;
-
-const slideInCenter = keyframes`
-  from { opacity: 0; transform: translate(-50%, 12px) scale(0.98); }
-  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
-`;
-
-const slideOutCenter = keyframes`
-  from { opacity: 1; transform: translate(-50%, 0) scale(1); }
-  to   { opacity: 0; transform: translate(-50%, 12px) scale(0.98); }
+const slideOut = keyframes`
+from{opacity:1;transform:translate(-50%,0) scale(1)}
+to{opacity:0;transform:translate(-50%,12px) scale(.98)}
 `;
 
 export const Overlay = styled.div<{ $closing?: boolean }>`
+  position: fixed;
+  inset: 0;
+  z-index: 1800;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
   animation: ${({ $closing }) => ($closing ? fadeOut : fadeIn)} 0.26s ease forwards;
 `;
 
 export const Panel = styled.div<{ $closing?: boolean }>`
   position: fixed;
-  top: 110px;
+  top: 120px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(640px, calc(100vw - 32px));
-  max-height: calc(100dvh - 140px);
-  display: flex;
-  flex-direction: column;
+  width: min(960px, calc(100vw - 40px));
+  max-height: calc(100vh - 96px);
   z-index: 1900;
-  padding: 18px 18px 16px;
+  padding: 30px 20px 16px;
   border-radius: 16px;
-
-  animation: ${({ $closing }) => ($closing ? slideOutCenter : slideInCenter)} 0.26s
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 30px 120px rgba(0, 0, 0, 0.35);
+  animation: ${({ $closing }) => ($closing ? slideOut : slideIn)} 0.28s
     cubic-bezier(0.16, 1, 0.3, 1);
-
-  @media (max-width: 720px) {
-    width: calc(100vw - 24px);
-    max-height: calc(100dvh - 160px);
-    padding: 16px 14px 12px;
-    border-radius: 14px;
-  }
 `;
 
 export const TopRow = styled.div`
   display: flex;
   align-items: center;
-  margin-bottom: 12px;
   gap: 12px;
+  margin-bottom: 20px;
 `;
 
-export const InputStyled = styled.input<{ $hasValue?: boolean }>`
+export const InputStyled = styled.input`
   flex: 1;
-  outline: none;
-  border: none;
+  height: 52px;
   border-radius: 12px;
-  padding: 10px 0;
-  padding-left: 40px;
-
-  background-size: 18px;
-
-  color: ${({ theme }) => theme.colors.text.primary};
+  border: 1px solid #e5e5e5;
+  padding: 0 16px;
+  background: #f4f3f2;
+  font-size: 14px;
+  color: #111111;
 
   &::placeholder {
-    color: ${({ theme }) => theme.colors.text.muted};
+    color: #999999;
+  }
+
+  &:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #f6b900;
   }
 `;
 
 export const CloseButton = styled.button`
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
   border: none;
-  border-radius: 50%;
-
+  background: #242424;
+  color: #ffffff;
+  font-size: 18px;
   cursor: pointer;
-
-  transition:
-    background 0.18s ease,
-    transform 0.16s ease,
-    box-shadow 0.18s ease;
-
+  transition: 0.2s;
   &:hover {
     transform: translateY(-1px);
   }
@@ -93,23 +85,21 @@ export const CloseButton = styled.button`
 export const Results = styled.div`
   display: flex;
   flex-direction: column;
-  max-height: 320px;
+  gap: 20px;
+  max-height: 420px;
   overflow-y: auto;
-  gap: 10px;
 `;
 
 export const ResultItem = styled.div`
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 2fr) auto;
   align-items: center;
-  padding: 15px 12px;
-  gap: 14px;
-  border-radius: 12px;
+  column-gap: 15px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #ffffff;
+  transition: 0.16s;
   cursor: pointer;
-
-  transition:
-    background 0.16s ease,
-    transform 0.16s ease;
 
   &:hover {
     transform: translateY(-1px);
@@ -117,11 +107,10 @@ export const ResultItem = styled.div`
 `;
 
 export const ResultThumb = styled.div`
-  width: 52px;
-  height: 52px;
-  overflow: hidden;
+  width: 70px;
+  height: 70px;
   border-radius: 10px;
-
+  overflow: hidden;
   img {
     width: 100%;
     height: 100%;
@@ -136,41 +125,34 @@ export const ResultInfo = styled.div`
 `;
 
 export const ResultTitle = styled.div`
+  font-weight: 600;
+  color: #242424;
+  overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-
-  overflow: hidden;
-  letter-spacing: 0.3px;
-  text-overflow: ellipsis;
-  color: ${({ theme }) => theme.colors.text.primary};
 `;
 
 export const ResultPrice = styled.div`
   font-weight: 700;
-  white-space: nowrap;
-  color: ${({ theme }) => theme.colors.text.primary};
+  color: #242424;
 `;
 
 export const LoadingText = styled.div`
-  color: ${({ theme }) => theme.colors.text.soft};
+  text-align: center;
+  padding: 30px 0;
+  color: #777777;
 `;
 
-export const EmptyState = styled.div`
-  color: ${({ theme }) => theme.colors.text.soft};
-`;
+export const EmptyState = styled(LoadingText)``;
 
-export const VolumeList = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
-`;
-
-export const VolumePill = styled.span`
-  padding: 3px 8px;
-  border-radius: 8px;
-
-  line-height: 1;
-  white-space: nowrap;
+export const ViewAllLink = styled.button`
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px dashed #cccccc;
+  background: transparent;
+  color: #242424;
+  font-weight: 600;
+  cursor: pointer;
 `;

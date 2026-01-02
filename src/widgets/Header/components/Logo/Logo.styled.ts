@@ -4,23 +4,19 @@ export const MainLogo = styled.div`
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 4px;
 
   img {
-    height: 22px;
+    height: 24px;
     display: block;
   }
 `;
 
 export const Tagline = styled.span`
   font-size: 10px;
-  letter-spacing: 0.18em;
+  font-weight: 300;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
-  font-weight: 400;
   white-space: nowrap;
-  color: ${({ theme }) => theme.colors.text.muted};
-
-  @media (max-width: ${({ theme }) => theme.breakpoints.laptop}) {
-    display: none;
-  }
+  color: #242424;
 `;

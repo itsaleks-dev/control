@@ -1,14 +1,16 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { productsApi } from "@/shared/fakeApi";
 import type { Product } from "@/entities/products";
 
+import { productsApi } from "@/shared/fakeApi";
 import { AppLoader } from "@/shared/ui/AppLoader";
 import { ErrorState } from "@/shared/ui/ErrorState";
-import { Breadcrumbs } from "@/widgets/Breadcrumbs";
 import { useBreadcrumbs } from "@/shared/lib/breadcrumbs/useBreadcrumbs";
 import { JsonLd } from "@/shared/lib/seo/JsonLd";
+import { analyticsApi } from "@/shared/lib/analytics/analytics.api";
+
+import { Breadcrumbs } from "@/widgets/Breadcrumbs";
 
 export function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -29,17 +31,25 @@ export function ProductPage() {
         setProduct(res);
         setStatus("success");
       })
-      .catch((e) => {
+      .catch((e: Error) => {
         setError(e.message);
         setStatus("error");
       });
   }, [slug]);
 
-  if (status === "loading") return <AppLoader />;
-  if (status === "error") return <ErrorState description={error ?? undefined} />;
-  if (!product) return null;
+  useEffect(() => {
+    if (product) analyticsApi.viewProduct(product);
+  }, [product]);
 
-  const { breadcrumbs, schema } = useBreadcrumbs({ product });
+  // ✅ ВАЖНО — вызываем ВСЕГДА
+  const { breadcrumbs, schema } = useBreadcrumbs({
+    product: product ?? undefined,
+  });
+
+  // ⬇️ А вот теперь можно return'ы
+  if (status === "loading") return <AppLoader />;
+  if (status === "error") return error ? <ErrorState description={error} /> : <ErrorState />;
+  if (!product) return null;
 
   return (
     <>

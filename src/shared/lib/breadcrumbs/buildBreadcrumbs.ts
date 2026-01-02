@@ -8,8 +8,8 @@ import { NAV_PAGES } from "@/shared/config/navigation";
 type Params = {
   pathname: string;
   params?: Record<string, string | undefined>;
-  product?: Product;
-  category?: Category;
+  product: Product | undefined;
+  category: Category | undefined;
 };
 
 export function buildBreadcrumbs({ pathname, params, product, category }: Params): Breadcrumb {

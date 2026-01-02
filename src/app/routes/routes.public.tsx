@@ -11,6 +11,7 @@ import { ReturnExchangePage } from "@/pages";
 import { PublicOfferPage } from "@/pages";
 import { PrivacyPolicyPage } from "@/pages";
 import { AboutPage } from "@/pages";
+import { SearchPage } from "@/pages";
 
 export const publicRoutes: RouteObject[] = [
   { index: true, element: <HomePage /> },
@@ -24,4 +25,5 @@ export const publicRoutes: RouteObject[] = [
   { path: "offer", element: <PublicOfferPage /> },
   { path: "privacy", element: <PrivacyPolicyPage /> },
   { path: "about", element: <AboutPage /> },
+  { path: "search", element: <SearchPage /> },
 ];

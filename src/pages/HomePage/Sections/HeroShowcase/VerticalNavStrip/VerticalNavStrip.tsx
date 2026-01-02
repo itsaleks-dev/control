@@ -3,15 +3,13 @@ import { VERTICAL_NAV_ITEMS } from "./VerticalNavStrip.text";
 import { useVerticalNavStrip } from "./VerticalNavStrip.hook";
 
 export function VerticalNavStrip() {
-  const { active, setActive, buttonsRef, indicatorRef } = useVerticalNavStrip();
+  const { active, setActive, buttonsRef } = useVerticalNavStrip();
 
   return (
     <S.Root>
       <S.Line />
 
       <S.Nav>
-        <S.Indicator ref={indicatorRef} />
-
         {VERTICAL_NAV_ITEMS.map((item, i) => (
           <S.NavButton
             key={item.id}
